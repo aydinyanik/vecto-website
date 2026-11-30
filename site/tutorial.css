@@ -1,0 +1,648 @@
+/* Tutorial pages. Header, footer, .wrap, .intro and .eyebrow come from faq.css. */
+
+.tut-intro {
+  background: var(--mint);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+
+.meta li {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  padding: 5px 12px;
+}
+
+kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82em;
+  font-weight: 700;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 1px 6px;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.part {
+  margin-bottom: 88px;
+}
+
+.part-head h2 {
+  font-size: clamp(34px, 4.5vw, 58px);
+  line-height: 1;
+  letter-spacing: -.04em;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+
+.part-head > p:not(.eyebrow) {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 70ch;
+  color: #403747;
+  margin: 0 0 28px;
+}
+
+/* ---------- Guided tour ---------- */
+
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: start;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 2592 / 1458;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1d1d1d;
+}
+
+.stage:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.stage img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .45s;
+}
+
+.stage img.hidden {
+  opacity: 0;
+}
+
+.spot {
+  position: absolute;
+  border: 3px solid #FF4A1C;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(23, 19, 31, .58);
+  transition: left .55s cubic-bezier(.22, 1, .36, 1),
+              top .55s cubic-bezier(.22, 1, .36, 1),
+              width .55s cubic-bezier(.22, 1, .36, 1),
+              height .55s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+.spot.whole {
+  border-color: transparent;
+  box-shadow: 0 0 0 9999px rgba(23, 19, 31, 0);
+}
+
+.hotspots button {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hotspots button:hover {
+  background: rgba(255, 74, 28, .16);
+}
+
+.hotspots button:focus-visible {
+  outline: 3px solid #FF4A1C;
+  outline-offset: 0;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 99px;
+  background: #EEE8F3;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ink);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.controls > button {
+  min-width: 48px;
+}
+
+.controls .play {
+  background: #FF4A1C;
+  min-width: 96px;
+}
+
+.controls .play[aria-pressed="true"] {
+  background: #FFE26A;
+}
+
+.count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.caption {
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  background: #FFF6EC;
+  padding: 22px 26px;
+  margin-top: 18px;
+  min-height: 150px;
+}
+
+.caption h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(24px, 2.6vw, 32px);
+  letter-spacing: -.025em;
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+
+.caption p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #403747;
+  margin: 0;
+  max-width: 72ch;
+}
+
+.caption .tip {
+  margin-top: 12px;
+  font-size: 15px;
+  border-left: 4px solid #FF4A1C;
+  padding-left: 12px;
+}
+
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  counter-reset: ch;
+}
+
+.chapters button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.chapters button:hover {
+  background: #F4F0FA;
+}
+
+.chapters button[aria-current="step"] {
+  background: #FFC3A0;
+  border-color: var(--ink);
+}
+
+.chapters .num {
+  flex: 0 0 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+.chapters .seen .num {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Layout playground ---------- */
+
+.sim-wrap {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sim-controls {
+  display: grid;
+  gap: 16px;
+}
+
+.sim-controls fieldset {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sim-controls legend {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 0 6px;
+}
+
+.hint {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5b5163;
+  margin: 0;
+}
+
+.editor-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.editor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.editor-row select {
+  font: inherit;
+  font-size: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 4px 6px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.editor-row select:disabled {
+  opacity: .45;
+}
+
+.reset {
+  justify-self: start;
+  background: #FFE26A;
+}
+
+.sim {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #F7F3EE;
+}
+
+.blk {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 1vw, 12px);
+  font-weight: 700;
+  line-height: 1.25;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 2px;
+  transition: left .5s cubic-bezier(.22, 1, .36, 1),
+              top .5s cubic-bezier(.22, 1, .36, 1),
+              width .5s cubic-bezier(.22, 1, .36, 1),
+              height .5s cubic-bezier(.22, 1, .36, 1),
+              opacity .3s;
+}
+
+.blk.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blk.menu { background: #fff; justify-content: flex-start; padding-left: 10px; }
+.blk.context { background: #fff; }
+.blk.rail { background: #CDBDFF; }
+.blk.assets { background: #FFB8D9; }
+.blk.canvas { background: #fff; border-style: dashed; }
+.blk.om { background: #A8F0CF; }
+.blk.attr { background: #B4DCFF; }
+.blk.dockrail { background: #A8F0CF; writing-mode: vertical-rl; }
+.blk.bottom { background: #FFE26A; flex-direction: column; gap: 4px; }
+.blk.side { background: #FFC3A0; writing-mode: vertical-rl; }
+.blk.float { background: #FFC3A0; border-radius: 10px; }
+.blk.status { background: var(--ink); color: #fff; justify-content: flex-start; padding-left: 10px; }
+
+.blk .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.blk .tabs span {
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 0 6px;
+  background: #fff;
+  font-size: .9em;
+}
+
+.blk .tabs span.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.sim-note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #403747;
+  margin: 14px 0 0;
+  min-height: 3.2em;
+}
+
+/* ---------- Reference ---------- */
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ref-card {
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 22px 24px;
+  background: #fff;
+}
+
+.ref-card h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px;
+  letter-spacing: -.02em;
+  margin: -22px -24px 18px;
+  padding: 18px 24px;
+  background: var(--accent);
+  border-bottom: 2.5px solid var(--ink);
+  border-radius: 19px 19px 0 0;
+}
+
+.ref-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.ref-card li {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+
+.ref-card table {
+  font-size: 15px;
+}
+
+.ref-card td:first-child {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.small {
+  font-size: 14px;
+  color: #5b5163;
+  margin: 14px 0 0;
+}
+
+.next-up {
+  border: 2.5px dashed var(--ink);
+  border-radius: 22px;
+  padding: 26px 28px;
+  background: #F4F0FA;
+}
+
+.next-up .next-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin: 0 0 8px;
+}
+
+.next-up p:last-child {
+  margin: 0;
+  font-size: 17px;
+  color: #403747;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1100px) {
+  .tour,
+  .sim-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapters {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .ref-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  header nav {
+    display: none;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .sim {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot,
+  .blk {
+    transition: none;
+  }
+}
+
+/* ---------- Lessons (Basics and later) ---------- */
+
+.tut-intro-basics {
+  background: #CDBDFF;
+}
+
+.eyebrow a {
+  text-decoration: none;
+}
+
+.eyebrow a:hover {
+  text-decoration: underline;
+}
+
+.tour.lesson {
+  grid-template-columns: minmax(0, 1fr) 250px;
+}
+
+/* A lesson whose task is done shows a tick instead of its number. */
+.chapters .done .num {
+  position: relative;
+  color: transparent;
+  background: #2FBF71;
+  border-color: var(--ink);
+}
+
+.chapters .done .num::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+a.next-up {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: background .2s;
+}
+
+a.next-up:hover {
+  background: #E6FFF2;
+}
+
+@media (max-width: 1100px) {
+  .tour.lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tut-intro-fields {
+  background: #FFE26A;
+}
+
+/* ---------- Lesson highlights ----------
+   Controls the current lesson talks about get a pulsing orange outline. */
+
+@keyframes hl-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #FF9A2E, 0 0 0 5px rgba(255, 154, 46, .35);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #FF9A2E, 0 0 0 9px rgba(255, 154, 46, 0);
+  }
+}
+
+.pc .hl,
+.fd .hl {
+  position: relative;
+  z-index: 1;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #FF9A2E, 0 0 0 5px rgba(255, 154, 46, .35);
+  animation: hl-pulse 1.4s ease-in-out infinite;
+}
+
+/* Handles on the canvas: SVG has no box-shadow, so thicken the outline. */
+.pc svg .hl,
+.fd svg .hl {
+  stroke: #FF9A2E;
+  stroke-width: 4;
+  fill: #FFE26A;
+  animation: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc .hl,
+  .fd .hl {
+    animation: none;
+  }
+}
+
+.tut-intro-modifiers {
+  background: #B4DCFF;
+}
+
+.tut-intro-generators {
+  background: #FFB8D9;
+}
+
+.tut-intro-drawing {
+  background: #A8F0CF;
+}
+
+.tut-intro-typography {
+  background: #FFE26A;
+}

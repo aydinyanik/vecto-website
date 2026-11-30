@@ -1,0 +1,68 @@
+{
+  "01.mp3": {
+    "title": "What is a generator?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "cbc54d5760859401"
+  },
+  "02.mp3": {
+    "title": "Live Boolean",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "e0df111d15b4ad75"
+  },
+  "03.mp3": {
+    "title": "Boolean modes",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "63949794c2901249"
+  },
+  "04.mp3": {
+    "title": "Still editable",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "a92c83cde1f53aee"
+  },
+  "05.mp3": {
+    "title": "Repeat",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "0f9343aaaaa6c9b5"
+  },
+  "06.mp3": {
+    "title": "Cloner",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "e08d0e6e34011847"
+  },
+  "07.mp3": {
+    "title": "Radial",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "99744fe0e86ff69e"
+  },
+  "08.mp3": {
+    "title": "Effectors",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "4d63376f00325e34"
+  },
+  "09.mp3": {
+    "title": "Color and opacity",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "612598f22d60551e"
+  },
+  "10.mp3": {
+    "title": "Effectors and Fields",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "34e3e437b3ace65b"
+  },
+  "11.mp3": {
+    "title": "Random and Step",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "36e2ef4e8cea7eb2"
+  }
+}

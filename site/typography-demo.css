@@ -1,0 +1,136 @@
+/* Typography demo. Shares the editor look of fields-demo.css (.fd classes)
+   and the modifier rows of modifiers-demo.css (.md-row, .md-on). */
+
+.td .fd-toolbar button {
+  white-space: nowrap;
+  flex: none;
+}
+
+.td .fd-toolbar button[aria-pressed="true"] {
+  background: var(--fd-select);
+}
+
+.td-sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--fd-border);
+}
+
+.td[data-tool="text"] .td-svg,
+.td[data-tool="curvetext"] .td-svg {
+  cursor: text;
+}
+
+.td-curve {
+  fill: none;
+  stroke: #a39cab;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+
+.td-curve.used {
+  stroke: #c9c3cf;
+}
+
+.td-curve.target,
+.td-curve.selected {
+  stroke: #5B8DEF;
+  stroke-width: 2.4;
+  stroke-dasharray: none;
+}
+
+.td-curve-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18;
+  cursor: pointer;
+}
+
+.td-text text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.td-hit {
+  fill: transparent;
+}
+
+.td-bbox {
+  fill: none;
+  stroke: #5B8DEF;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.td-bbox.frame {
+  stroke-dasharray: 4 3;
+}
+
+.td-width {
+  cursor: ew-resize;
+}
+
+@keyframes td-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.td-caret {
+  stroke: #FF9A2E;
+  stroke-width: 2;
+  animation: td-blink 1s steps(1) infinite;
+  pointer-events: none;
+}
+
+.td-fxcaret {
+  stroke: #17131F;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.td-align {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.td-align > span {
+  flex: 1;
+  color: var(--fd-muted);
+}
+
+.td-align button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  background: var(--fd-raised) !important;
+}
+
+.td-align button[aria-pressed="true"] {
+  background: var(--fd-select) !important;
+}
+
+.td-link .fd-num-value {
+  color: #8fb4ff;
+}
+
+.td-assign p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.td-animnote {
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-caret {
+    animation: none;
+  }
+}

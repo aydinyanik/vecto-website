@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing tools tutorial — Vecto</title>
+<meta name="description" content="Learn Vecto's drawing tools hands-on: Shapes, Pen, Pencil, Node, Corner, Stroke Width, Shape Builder, Blob Brush, Knife, Twirl and Blend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./faq.css">
+<link rel="stylesheet" href="./tutorial.css">
+<link rel="stylesheet" href="./fields-demo.css">
+<link rel="stylesheet" href="./drawing-demo.css">
+<script src="./tutorial-player.js" defer></script>
+<script src="./tutorial-drawing-steps.js" defer></script>
+<script src="./assets/audio/drawing/versions.js" defer></script>
+<script src="./drawing-demo.js" defer></script>
+<script src="./tutorial-drawing.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="./index.html" aria-label="Vecto home">
+      <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
+      <span class="beta">Beta</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#changelog">Changelog</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="download" href="./index.html#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro tut-intro tut-intro-drawing">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./tutorials.html">Tutorials</a> / 06 · Drawing tools</p>
+      <h1>Draw anything.</h1>
+      <p class="intro-copy">Every drawing tool on the rail, one at a time: draw with the Pen, Pencil and Shapes, reshape with Node, Corner and Stroke Width, and build, paint, cut and blend shapes.</p>
+      <ul class="meta">
+        <li>Beginner</li>
+        <li>About 12 minutes</li>
+        <li>Mouse and keyboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <section class="part" aria-labelledby="lesson-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 1</p>
+        <h2 id="lesson-title">Try it</h2>
+        <p>Press <strong>Play</strong> and follow along. Click inside the demo so your keyboard shortcuts work there, and hover over a rail button with a small triangle to see the tools it holds. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes and <strong>Reset</strong> starts over.</p>
+      </div>
+
+      <div class="tour lesson" id="lesson">
+        <div class="tour-main">
+          <div id="drawing-demo"></div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <div class="controls">
+            <button type="button" id="prev" aria-label="Previous lesson">←</button>
+            <button type="button" id="play" class="play">Play</button>
+            <button type="button" id="next" aria-label="Next lesson">→</button>
+            <span class="count" id="count">1 / 12</span>
+            <span class="spacer"></span>
+            <label class="switch">
+              <input type="checkbox" id="voice" checked>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <div class="caption" id="caption" aria-live="polite">
+            <h3 id="cap-title"></h3>
+            <p id="cap-text"></p>
+            <p class="tip" id="cap-tip" hidden></p>
+          </div>
+        </div>
+
+        <ol class="chapters" id="chapters" aria-label="Lessons"></ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="ref-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 2</p>
+        <h2 id="ref-title">Quick reference</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card" style="--accent:#A8F0CF">
+          <h3>Tools and shortcuts</h3>
+          <table>
+            <tr><td>Move / Select</td><td>V</td></tr>
+            <tr><td>Node</td><td>A</td></tr>
+            <tr><td>Corner</td><td>No shortcut</td></tr>
+            <tr><td>Pen</td><td>P</td></tr>
+            <tr><td>Pencil</td><td>N</td></tr>
+            <tr><td>Stroke Width</td><td>Shift+W</td></tr>
+            <tr><td>Shape Builder</td><td>Shift+M</td></tr>
+            <tr><td>Shapes</td><td>U</td></tr>
+            <tr><td>Blend</td><td>W</td></tr>
+            <tr><td>Blob Brush</td><td>Shift+B</td></tr>
+            <tr><td>Knife</td><td>Shift+K</td></tr>
+            <tr><td>Twirl</td><td>No shortcut</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#CDBDFF">
+          <h3>Drawing</h3>
+          <table>
+            <tr><td>Shapes</td><td>Drag; Shift square; Alt from center</td></tr>
+            <tr><td>Pen</td><td>Click a corner, drag a curve; click the first point to close; Escape finishes</td></tr>
+            <tr><td>Pen keys</td><td>Shift 90°, Ctrl snaps the angle, Backspace removes the last point, Ctrl-click deletes a point</td></tr>
+            <tr><td>Pencil</td><td>Stabilizer (Rope or Window), Lazy Radius, Smoothness, Close Path</td></tr>
+            <tr><td>Blob Brush</td><td>Ctrl erases, Shift smooths, Alt-drag resizes</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#FFE26A">
+          <h3>Reshaping and building</h3>
+          <table>
+            <tr><td>Node</td><td>Shift adds points, Alt breaks handles, Delete, arrows nudge (Shift ×10)</td></tr>
+            <tr><td>Corner</td><td>Drag a corner to round it; Delete removes the rounding</td></tr>
+            <tr><td>Stroke Width</td><td>Drag a curve; Alt one side, Shift locks position</td></tr>
+            <tr><td>Shape Builder</td><td>Drag to paint, Alt removes, right-click confirms; Intersect, Create, Erase</td></tr>
+            <tr><td>Knife / Twirl</td><td>Initial Cut Width; Twirl reverses with Ctrl</td></tr>
+            <tr><td>Blend</td><td>Click A then B; Specified Steps, Specified Distance or Smooth Blend</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-up" href="./tutorial-typography.html">
+      <p class="eyebrow">Up next</p>
+      <p class="next-title">07 · Typography →</p>
+      <p>Point and area text, fonts and spacing, text on a curve and type-on animation.</p>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./index.html" class="footer-logo" aria-label="Vecto home"><svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg></a>
+    <nav aria-label="Footer">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#download">Download</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+      <a href="./index.html#changelog">Changelog</a>
+    </nav>
+    <p>© 2026 Vecto</p>
+  </div>
+</footer>
+</body>
+</html>

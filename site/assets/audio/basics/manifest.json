@@ -1,0 +1,80 @@
+{
+  "01.mp3": {
+    "title": "Welcome",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "52016ba0fbcb0120"
+  },
+  "02.mp3": {
+    "title": "Draw a shape",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "a171eaf8687405c5"
+  },
+  "03.mp3": {
+    "title": "Shape and Handles",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "22cb44853ca07415"
+  },
+  "04.mp3": {
+    "title": "Select",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "dad9bcb6d971fae4"
+  },
+  "05.mp3": {
+    "title": "Box select",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "188f496fd3118a3d"
+  },
+  "06.mp3": {
+    "title": "Move and copy",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "1588c887e4fb6017"
+  },
+  "07.mp3": {
+    "title": "Resize with the handles",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "87ca50f0bf89375b"
+  },
+  "08.mp3": {
+    "title": "Sticky keys",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "ead069db1fa456a2"
+  },
+  "09.mp3": {
+    "title": "Create in the hierarchy",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "4a6581594d2f6eea"
+  },
+  "10.mp3": {
+    "title": "Groups",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "e037bd37154faf94"
+  },
+  "11.mp3": {
+    "title": "Color",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "a8ade697bf36936b"
+  },
+  "12.mp3": {
+    "title": "Find your way around",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "a71c1cdbd39febbb"
+  },
+  "13.mp3": {
+    "title": "Undo, duplicate, delete",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "6b72aeb01438b86e"
+  }
+}

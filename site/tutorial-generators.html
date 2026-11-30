@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generators tutorial — Vecto</title>
+<meta name="description" content="Learn Vecto generators hands-on: Live Boolean, Repeat and the Cloner, and Effectors that change every copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./faq.css">
+<link rel="stylesheet" href="./tutorial.css">
+<link rel="stylesheet" href="./fields-demo.css">
+<link rel="stylesheet" href="./modifiers-demo.css">
+<link rel="stylesheet" href="./generators-demo.css">
+<script src="./tutorial-player.js" defer></script>
+<script src="./tutorial-generators-steps.js" defer></script>
+<script src="./assets/audio/generators/versions.js" defer></script>
+<script src="./generators-demo.js" defer></script>
+<script src="./tutorial-generators.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="./index.html" aria-label="Vecto home">
+      <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
+      <span class="beta">Beta</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#changelog">Changelog</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="download" href="./index.html#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro tut-intro tut-intro-generators">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./tutorials.html">Tutorials</a> / 05 · Generators</p>
+      <h1>Make more from less.</h1>
+      <p class="intro-copy">Join shapes with a Live Boolean, loop a modifier with Repeat, fill the canvas with a Cloner, and change every copy with Effectors.</p>
+      <ul class="meta">
+        <li>Intermediate</li>
+        <li>About 10 minutes</li>
+        <li>Mouse and keyboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <section class="part" aria-labelledby="lesson-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 1</p>
+        <h2 id="lesson-title">Try it</h2>
+        <p>Press <strong>Play</strong> and follow along. Select objects in the Object Manager (Shift-click for several) or on the canvas, and drag numbers sideways to scrub them.</p>
+      </div>
+
+      <div class="tour lesson" id="lesson">
+        <div class="tour-main">
+          <div id="generators-demo"></div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <div class="controls">
+            <button type="button" id="prev" aria-label="Previous lesson">←</button>
+            <button type="button" id="play" class="play">Play</button>
+            <button type="button" id="next" aria-label="Next lesson">→</button>
+            <span class="count" id="count">1 / 11</span>
+            <span class="spacer"></span>
+            <label class="switch">
+              <input type="checkbox" id="voice" checked>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <div class="caption" id="caption" aria-live="polite">
+            <h3 id="cap-title"></h3>
+            <p id="cap-text"></p>
+            <p class="tip" id="cap-tip" hidden></p>
+          </div>
+        </div>
+
+        <ol class="chapters" id="chapters" aria-label="Lessons"></ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="ref-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 2</p>
+        <h2 id="ref-title">Quick reference</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card" style="--accent:#A8F0CF">
+          <h3>Generators</h3>
+          <table>
+            <tr><td>Live Boolean</td><td>Union, Difference, Intersection, Exclude, Punch, Compound</td></tr>
+            <tr><td>Repeat</td><td>Runs the modifiers directly under it, once per iteration</td></tr>
+            <tr><td>Cloner</td><td>Grid, Radial, Path or Point Cloud</td></tr>
+            <tr><td>Check mark off</td><td>Shows the objects inside again</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#CDBDFF">
+          <h3>Effectors</h3>
+          <table>
+            <tr><td>Plain</td><td>The same offset for every copy</td></tr>
+            <tr><td>Random</td><td>Its own offset for every copy, by Seed</td></tr>
+            <tr><td>Step</td><td>From Start to End across the copies</td></tr>
+            <tr><td>Outputs</td><td>Position, Rotation, Scale, Hue, Saturation, Lightness, Opacity</td></tr>
+            <tr><td>Also</td><td>Noise, Target, Spline, Sampler, Sound, Text, Delete</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#FFE26A">
+          <h3>Assigning</h3>
+          <ul>
+            <li>Click an Effector with the Cloner selected to put it inside and assign it.</li>
+            <li>Or use Create &amp; Assign in the Cloner&rsquo;s Effectors tab; each Effector has a Strength.</li>
+            <li>An Effector&rsquo;s Fields tab limits where it acts.</li>
+            <li>Repeat takes Effectors too, one change per kept iteration.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-up" href="./tutorial-drawing.html">
+      <p class="eyebrow">Up next</p>
+      <p class="next-title">Drawing tools →</p>
+      <p>Draw with the Pen, Pencil and Blob Brush, and reshape, cut and blend what you draw.</p>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./index.html" class="footer-logo" aria-label="Vecto home"><svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg></a>
+    <nav aria-label="Footer">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#download">Download</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+      <a href="./index.html#changelog">Changelog</a>
+    </nav>
+    <p>© 2026 Vecto</p>
+  </div>
+</footer>
+</body>
+</html>

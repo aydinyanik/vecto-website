@@ -1,0 +1,86 @@
+{
+  "01.mp3": {
+    "title": "Welcome to Vecto",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "def49f0125e466ff"
+  },
+  "02.mp3": {
+    "title": "Menu bar",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "d62f66b32da1016d"
+  },
+  "03.mp3": {
+    "title": "Search everything",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "97b0a4be7a8f184f"
+  },
+  "04.mp3": {
+    "title": "Tool rail",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "53eb6c8a86ac02f5"
+  },
+  "05.mp3": {
+    "title": "Context toolbar",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "c9f36bd4a31dc95b"
+  },
+  "06.mp3": {
+    "title": "Canvas and artboards",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "7a06c66589109704"
+  },
+  "07.mp3": {
+    "title": "Actions under the canvas",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "a7791b1ea2d4e71a"
+  },
+  "08.mp3": {
+    "title": "Object Manager",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "79e8b6f032683a49"
+  },
+  "09.mp3": {
+    "title": "Creation toolbar",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "16cceb04f2325fa5"
+  },
+  "10.mp3": {
+    "title": "Attributes",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5700615fcd166fa4"
+  },
+  "11.mp3": {
+    "title": "Animation Mode and the timeline",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "fc6376c7ccd4a0ad"
+  },
+  "12.mp3": {
+    "title": "Animation editors",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "4a0526b28a2c7698"
+  },
+  "13.mp3": {
+    "title": "Right Panel",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "93f732c5e2dc00c5"
+  },
+  "14.mp3": {
+    "title": "Status bar",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "a418a3297ab7314b"
+  }
+}

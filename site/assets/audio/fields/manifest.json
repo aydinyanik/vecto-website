@@ -1,0 +1,68 @@
+{
+  "01.mp3": {
+    "title": "What is a Field?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "42c8b5c2d29da4d9"
+  },
+  "02.mp3": {
+    "title": "Drive the height",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "e6c020a8e05654d0"
+  },
+  "03.mp3": {
+    "title": "Move the Field",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "48ab94b9c5ce40b8"
+  },
+  "04.mp3": {
+    "title": "Per Point",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "efc32af57fbc8194"
+  },
+  "05.mp3": {
+    "title": "Shape the Field",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "d229b15b72f8d523"
+  },
+  "06.mp3": {
+    "title": "Mask or Value",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "2f9c4b9a83727633"
+  },
+  "07.mp3": {
+    "title": "See the Field",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "081c0b7ba23705e7"
+  },
+  "08.mp3": {
+    "title": "A bar chart with clones",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "3b00f09a61c4374f"
+  },
+  "09.mp3": {
+    "title": "Random heights",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "f159449021a41305"
+  },
+  "10.mp3": {
+    "title": "Drive a modifier",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5c43ea6a3d5e6d37"
+  },
+  "11.mp3": {
+    "title": "Drive an FX",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "ce07f1085b560e86"
+  }
+}

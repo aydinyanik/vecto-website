@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interface tutorial — Vecto</title>
+<meta name="description" content="A guided, interactive tour of the Vecto interface: tool rail, Object Manager, Attributes, Animation Mode, docking and the right panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./faq.css">
+<link rel="stylesheet" href="./tutorial.css">
+<script src="./tutorial-player.js" defer></script>
+<script src="./tutorial-interface-steps.js" defer></script>
+<script src="./assets/audio/interface/versions.js" defer></script>
+<script src="./tutorial-interface.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="./index.html" aria-label="Vecto home">
+      <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
+      <span class="beta">Beta</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#changelog">Changelog</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="download" href="./index.html#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro tut-intro">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./tutorials.html">Tutorials</a> / 01 · Interface</p>
+      <h1>Find your way around.</h1>
+      <p class="intro-copy">A guided tour of the Vecto window, then a playground where you can rearrange the workspace yourself.</p>
+      <ul class="meta">
+        <li>Beginner</li>
+        <li>About 6 minutes</li>
+        <li>No file needed</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap content">
+
+    <!-- Part 1: guided tour -->
+    <section class="part" aria-labelledby="tour-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 1</p>
+        <h2 id="tour-title">The guided tour</h2>
+        <p>Press <strong>Play</strong> to let the tour run by itself, or step through it. Click any highlighted area to jump to it. Keys: <kbd>←</kbd> <kbd>→</kbd> to step, <kbd>Space</kbd> to play or pause.</p>
+      </div>
+
+      <div class="tour" id="tour">
+        <div class="tour-main">
+          <div class="stage" id="stage" tabindex="0" aria-label="Vecto window screenshot with the current area highlighted">
+            <div class="zoom" id="zoom">
+              <img id="shot" src="./assets/screenshots/interface-neutral-dark.png" width="2592" height="1458" alt="The Vecto window as it opens: menu bar, tool rail on the left, canvas in the middle, Object Manager and Attributes on the right.">
+              <img id="shot-animation" class="hidden" src="./assets/screenshots/interface-neutral-dark-animation.png" width="2592" height="1458" alt="The Vecto window with Animation Mode on: the timeline and dope sheet below the canvas, the right panel running full height.">
+              <div class="spot" id="spot" aria-hidden="true"></div>
+              <div class="hotspots" id="hotspots"></div>
+            </div>
+          </div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <div class="controls">
+            <button type="button" id="prev" aria-label="Previous step">←</button>
+            <button type="button" id="play" class="play">Play</button>
+            <button type="button" id="next" aria-label="Next step">→</button>
+            <span class="count" id="count">1 / 11</span>
+            <span class="spacer"></span>
+            <label class="switch">
+              <input type="checkbox" id="voice" checked>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <div class="caption" id="caption" aria-live="polite">
+            <h3 id="cap-title"></h3>
+            <p id="cap-text"></p>
+            <p class="tip" id="cap-tip" hidden></p>
+          </div>
+        </div>
+
+        <ol class="chapters" id="chapters" aria-label="Tour steps"></ol>
+      </div>
+    </section>
+
+    <!-- Part 2: layout playground -->
+    <section class="part" aria-labelledby="sim-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 2</p>
+        <h2 id="sim-title">Arrange the workspace</h2>
+        <p>A simplified model of the Vecto window. Flip the same switches you find in the <strong>View</strong> menu and watch the panels move. Vecto remembers your layout between sessions; <strong>View › Reset Workspace</strong> brings back the default.</p>
+      </div>
+
+      <div class="sim-wrap">
+        <div class="sim-controls">
+          <fieldset>
+            <legend>View menu</legend>
+            <label class="switch"><input type="checkbox" id="s-anim"><span>Animation Mode</span></label>
+            <label class="switch"><input type="checkbox" id="s-expand"><span>Expand Animation Timeline</span></label>
+            <label class="switch"><input type="checkbox" id="s-full"><span>Right Panel</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Panels</legend>
+            <label class="switch"><input type="checkbox" id="s-dock" checked><span>Right dock open</span></label>
+            <label class="switch"><input type="checkbox" id="s-assets"><span>Assets dock</span></label>
+          </fieldset>
+          <fieldset id="editor-fields">
+            <legend>Animation editors</legend>
+            <p class="hint">In Vecto you drag an editor's icon to move it, or right-click the icon for the same destinations.</p>
+            <div class="editor-grid" id="editor-grid"></div>
+          </fieldset>
+          <button type="button" id="s-reset" class="reset">Reset Workspace</button>
+        </div>
+
+        <div class="sim-side">
+          <div class="sim" id="sim" aria-label="Schematic of the Vecto window layout"></div>
+          <p class="sim-note" id="sim-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 3: reference -->
+    <section class="part" aria-labelledby="ref-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 3</p>
+        <h2 id="ref-title">Quick reference</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card" style="--accent:#A8F0CF">
+          <h3>Shortcuts</h3>
+          <table>
+            <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Search the scene and every tool</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Frame the selection</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd></td><td>Undo</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></td><td>Redo</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>A</kbd></td><td>Deselect</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd></td><td>Invert selection</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd></td><td>Place a file</td></tr>
+          </table>
+          <p class="small">On macOS, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
+        </div>
+        <div class="ref-card" style="--accent:#CDBDFF">
+          <h3>Where things live</h3>
+          <ul>
+            <li><strong>View</strong>: Animation Mode, Expand Animation Timeline, Right Panel, Reset Workspace, zoom and preview options.</li>
+            <li><strong>Edit › Settings… › Theme</strong>: nine interface themes, from Light and Sky to Neutral Dark and Midnight.</li>
+            <li><strong>Render</strong>: Render Settings and rendering artboards (covered in the Exporting tutorial).</li>
+            <li><strong>Create</strong>: everything in the creation toolbar, plus FX, Physics and Tags.</li>
+          </ul>
+        </div>
+        <div class="ref-card" style="--accent:#FFE26A">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Right Panel turns on by itself on 21:9 and wider screens. Once you choose, Vecto keeps your choice.</li>
+            <li>Below 1280 pixels of window width, the right dock collapses to its slim rail before anything shrinks.</li>
+            <li>Closing a floating animation editor sends it back to the bottom panel.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-up" href="./tutorial-basics.html">
+      <p class="eyebrow">Up next</p>
+      <p class="next-title">02 · Basics: create, select, transform →</p>
+      <p>Draw, select, move and color objects in an interactive practice canvas, with narrated lessons.</p>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./index.html" class="footer-logo" aria-label="Vecto home"><svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg></a>
+    <nav aria-label="Footer">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#download">Download</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+      <a href="./index.html#changelog">Changelog</a>
+    </nav>
+    <p>© 2026 Vecto</p>
+  </div>
+</footer>
+</body>
+</html>

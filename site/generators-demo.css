@@ -1,0 +1,66 @@
+/* Generators demo. Shares the editor look of fields-demo.css and modifiers-demo.css. */
+
+.gd .gd-toolbar {
+  height: auto;
+  min-height: 44px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  row-gap: 6px;
+}
+
+.gd .gd-toolbar .fd-toolbar-label {
+  margin-left: 6px;
+}
+
+.gd-shape {
+  cursor: pointer;
+}
+
+.gd-sel path {
+  fill: none;
+  stroke: #ff9a2e;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.gd-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.gd-create {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.gd-create select {
+  flex: 1;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fd-text);
+  background: var(--fd-raised);
+  border: 1px solid var(--fd-border);
+  border-radius: 5px;
+  padding: 3px 4px;
+}
+
+.gd-create button {
+  padding: 4px 10px !important;
+  background: var(--fd-select) !important;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gd-assign .fd-num {
+  margin-bottom: 0;
+}
+
+.gd .fd-tree {
+  max-height: 45%;
+  overflow: auto;
+}
