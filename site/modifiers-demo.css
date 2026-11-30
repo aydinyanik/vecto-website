@@ -1,0 +1,50 @@
+/* Modifiers demo. Shares the editor look of fields-demo.css (.fd classes). */
+
+.md-source {
+  fill: none;
+  stroke: #a39cab;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.md-result {
+  fill: #5B8DEF;
+  stroke: #17131F;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.md-row {
+  gap: 5px !important;
+}
+
+.md-row.off > span:not(.md-move) {
+  text-decoration: line-through;
+  color: var(--fd-muted);
+}
+
+.md-on {
+  margin: 0;
+  accent-color: #2FBF71;
+}
+
+.md-move {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: auto;
+  margin-right: 6px;
+}
+
+.md-move button {
+  width: 20px;
+  height: 18px;
+  font-size: 9px !important;
+  line-height: 1;
+  background: var(--fd-raised) !important;
+  color: var(--fd-text) !important;
+}
+
+.md-move button:disabled {
+  opacity: .3;
+  cursor: default !important;
+}

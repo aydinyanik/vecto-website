@@ -1,0 +1,74 @@
+{
+  "01.mp3": {
+    "title": "The drawing tools",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "9e969d78fb3afc29"
+  },
+  "02.mp3": {
+    "title": "Shapes",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "cc05626d9975ea06"
+  },
+  "03.mp3": {
+    "title": "Pen",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "421cf012fe236857"
+  },
+  "04.mp3": {
+    "title": "Edit with the Pen",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "61d7f568b5825e6a"
+  },
+  "05.mp3": {
+    "title": "Pencil",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "e16b0766e33f7384"
+  },
+  "06.mp3": {
+    "title": "Node",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "078b6e16e4b295f7"
+  },
+  "07.mp3": {
+    "title": "Corner",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "84d4c74aba809d22"
+  },
+  "08.mp3": {
+    "title": "Stroke Width",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "1d7e22be73eca6b2"
+  },
+  "09.mp3": {
+    "title": "Shape Builder",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "0e9fc39169e2fa79"
+  },
+  "10.mp3": {
+    "title": "Blob Brush",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "cccd77bc9f1c66b3"
+  },
+  "11.mp3": {
+    "title": "Knife and Twirl",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "3e6ec687daaedb57"
+  },
+  "12.mp3": {
+    "title": "Blend",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "cd90462b565f70bf"
+  }
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basics tutorial — Vecto</title>
+<meta name="description" content="Learn the basics of Vecto in an interactive practice canvas: draw, select, move, resize, sticky keys, creating in the hierarchy, color and navigation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./faq.css">
+<link rel="stylesheet" href="./tutorial.css">
+<link rel="stylesheet" href="./practice.css">
+<script src="./tutorial-player.js" defer></script>
+<script src="./tutorial-basics-steps.js" defer></script>
+<script src="./assets/audio/basics/versions.js" defer></script>
+<script src="./practice-model.js" defer></script>
+<script src="./practice-canvas.js" defer></script>
+<script src="./tutorial-basics.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="./index.html" aria-label="Vecto home">
+      <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
+      <span class="beta">Beta</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#changelog">Changelog</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="download" href="./index.html#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro tut-intro tut-intro-basics">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./tutorials.html">Tutorials</a> / 02 · Basics</p>
+      <h1>Create, select, transform.</h1>
+      <p class="intro-copy">Learn by doing. Each lesson is narrated and waits until you have tried it in the practice canvas.</p>
+      <ul class="meta">
+        <li>Beginner</li>
+        <li>About 10 minutes</li>
+        <li>Mouse and keyboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <section class="part" aria-labelledby="lesson-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 1</p>
+        <h2 id="lesson-title">Practice canvas</h2>
+        <p>Press <strong>Play</strong> and follow along. Click inside the canvas first so your keyboard shortcuts work there. A lesson is ticked off as soon as you have done it, in any order.</p>
+      </div>
+
+      <div class="tour lesson" id="lesson">
+        <div class="tour-main">
+          <div id="practice"></div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <div class="controls">
+            <button type="button" id="prev" aria-label="Previous lesson">←</button>
+            <button type="button" id="play" class="play">Play</button>
+            <button type="button" id="next" aria-label="Next lesson">→</button>
+            <span class="count" id="count">1 / 12</span>
+            <span class="spacer"></span>
+            <label class="switch">
+              <input type="checkbox" id="voice" checked>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <div class="caption" id="caption" aria-live="polite">
+            <h3 id="cap-title"></h3>
+            <p id="cap-text"></p>
+            <p class="tip" id="cap-tip" hidden></p>
+          </div>
+        </div>
+
+        <ol class="chapters" id="chapters" aria-label="Lessons"></ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="ref-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 2</p>
+        <h2 id="ref-title">Quick reference</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card" style="--accent:#A8F0CF">
+          <h3>Create</h3>
+          <table>
+            <tr><td>Drag</td><td>Draw with a shape tool</td></tr>
+            <tr><td><kbd>Shift</kbd> / <kbd>Alt</kbd></td><td>Square / from center while drawing</td></tr>
+            <tr><td><kbd>U</kbd></td><td>Current shape tool</td></tr>
+            <tr><td>Click</td><td>Group, Cloner, modifier: wrap the selection</td></tr>
+            <tr><td><kbd>Shift</kbd> click</td><td>Add as child</td></tr>
+            <tr><td><kbd>Alt</kbd> click</td><td>Add as parent</td></tr>
+            <tr><td><kbd>Ctrl</kbd> click</td><td>Add as sibling</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#CDBDFF">
+          <h3>Select and transform</h3>
+          <table>
+            <tr><td><kbd>Shift</kbd> / <kbd>Ctrl</kbd> click</td><td>Add / toggle</td></tr>
+            <tr><td>Drag →</td><td>Box: fully inside</td></tr>
+            <tr><td>Drag ←</td><td>Box: touching</td></tr>
+            <tr><td>Double-click</td><td>Step into a group</td></tr>
+            <tr><td><kbd>Alt</kbd> drag</td><td>Copy</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> drag</td><td>Linked copy</td></tr>
+            <tr><td><kbd>V</kbd> <kbd>R</kbd> <kbd>S</kbd> <kbd>Z</kbd></td><td>Hold: move, rotate, scale, zoom · tap: switch tool</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#FFE26A">
+          <h3>Color, view and edit</h3>
+          <table>
+            <tr><td>Hold <kbd>C</kbd></td><td>Drag to change the color · tap for next channel</td></tr>
+            <tr><td>Alt-click swatch</td><td>Apply to the stroke</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Frame the selection</td></tr>
+            <tr><td>Double-click empty</td><td>Fit everything</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>0</kbd> / <kbd>1</kbd></td><td>Fit canvas / 100%</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>Shift</kbd></td><td>Undo / redo</td></tr>
+            <tr><td><kbd>Ctrl</kbd> <kbd>D</kbd></td><td>Duplicate</td></tr>
+          </table>
+          <p class="small">On macOS, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-up" href="./tutorial-fields.html">
+      <p class="eyebrow">Up next</p>
+      <p class="next-title">03 · Fields →</p>
+      <p>Drive a rectangle, turn clones into a bar chart and steer a modifier and an FX with one Field.</p>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./index.html" class="footer-logo" aria-label="Vecto home"><svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg></a>
+    <nav aria-label="Footer">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#download">Download</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+      <a href="./index.html#changelog">Changelog</a>
+    </nav>
+    <p>© 2026 Vecto</p>
+  </div>
+</footer>
+</body>
+</html>

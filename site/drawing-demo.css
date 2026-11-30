@@ -1,0 +1,377 @@
+/* Drawing tools demo. Builds on the Neutral Dark editor look of fields-demo.css. */
+
+.dd {
+  grid-template-columns: 44px minmax(0, 1fr) 250px;
+}
+
+/* ---------- Tool rail ---------- */
+
+.dd-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  background: var(--fd-panel);
+  border-right: 1px solid var(--fd-border);
+}
+
+.dd-sep {
+  width: 24px;
+  height: 1px;
+  margin: 4px 0;
+  background: var(--fd-border);
+}
+
+.dd-tool {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid !important;
+  place-items: center;
+}
+
+.dd-tool:hover {
+  background: var(--fd-raised) !important;
+}
+
+.dd-tool.active {
+  background: var(--fd-select) !important;
+  box-shadow: inset 0 0 0 1px #6f8fc4;
+}
+
+.dd-has-fly::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  border: 2.5px solid transparent;
+  border-right-color: var(--fd-muted);
+  border-bottom-color: var(--fd-muted);
+}
+
+.dd-fly-host {
+  position: relative;
+}
+
+.dd-fly {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  left: 40px;
+  top: 0;
+  min-width: 190px;
+  white-space: nowrap;
+  padding: 6px;
+  background: var(--fd-panel);
+  border: 1px solid var(--fd-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+}
+
+/* Flyouts open on hover, like Vecto's tool rail. */
+.dd-fly-host:hover .dd-fly {
+  display: block;
+}
+
+.dd-fly-host.closed .dd-fly {
+  display: none;
+}
+
+.dd-fly::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 0;
+  width: 8px;
+  height: 100%;
+}
+
+.dd-fly button {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px !important;
+  text-align: left;
+}
+
+.dd-fly button:hover {
+  background: var(--fd-select) !important;
+}
+
+.dd-fly kbd {
+  margin-left: auto;
+}
+
+/* ---------- Context bar ---------- */
+
+.dd .dd-bar {
+  height: auto;
+  min-height: 44px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  row-gap: 6px;
+}
+
+.dd-bar-name {
+  font-weight: 700;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.dd-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: var(--fd-text);
+  white-space: nowrap;
+}
+
+.dd-opt input[type="checkbox"] {
+  accent-color: var(--fd-accent);
+}
+
+.dd-opt input[type="number"],
+.dd-num {
+  width: 52px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fd-text);
+  background: var(--fd-bg);
+  border: 1px solid var(--fd-border);
+  border-radius: 5px;
+  padding: 2px 4px;
+}
+
+.dd-opt em {
+  font-style: normal;
+  color: var(--fd-muted);
+}
+
+.dd-sel {
+  font: inherit;
+  font-size: 12px;
+  color: var(--fd-text);
+  background: var(--fd-raised);
+  border: 1px solid var(--fd-border);
+  border-radius: 5px;
+  padding: 2px 4px;
+}
+
+.dd .dd-bar .dd-swatch,
+.dd-swatch {
+  width: 16px;
+  height: 16px;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+}
+
+.dd-swatch.on {
+  box-shadow: 0 0 0 2px var(--fd-text);
+}
+
+.dd-none {
+  background: linear-gradient(135deg, transparent 45%, #e5484d 45%, #e5484d 55%, transparent 55%), var(--fd-bg) !important;
+}
+
+.dd .dd-bar .dd-mode.on {
+  background: var(--fd-select);
+  box-shadow: inset 0 0 0 1px #6f8fc4;
+}
+
+.dd-summary {
+  color: var(--fd-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- Status bar ---------- */
+
+.dd-status {
+  gap: 12px;
+}
+
+.dd-status-name {
+  color: var(--fd-text);
+}
+
+.dd-hint kbd {
+  margin-right: 3px;
+}
+
+.dd-msg {
+  color: var(--fd-accent);
+}
+
+/* ---------- Canvas overlay ---------- */
+
+.dd-svg {
+  cursor: crosshair;
+}
+
+.dd-selbox {
+  fill: none;
+  stroke: #ff9a2e;
+  pointer-events: none;
+}
+
+.dd-outline {
+  fill: none;
+  stroke: #3B82F6;
+  pointer-events: none;
+}
+
+.dd-anchor {
+  fill: #fff;
+  stroke: #3B82F6;
+}
+
+.dd-anchor.picked {
+  fill: #3B82F6;
+}
+
+.dd-anchor.first {
+  stroke: #ff9a2e;
+}
+
+.dd-hline {
+  stroke: #3B82F6;
+  pointer-events: none;
+}
+
+.dd-handle {
+  fill: #fff;
+  stroke: #3B82F6;
+}
+
+.dd-corner {
+  fill: #fff;
+  stroke: #ff9a2e;
+  cursor: pointer;
+}
+
+.dd-knot {
+  fill: #fff;
+  stroke: #3B82F6;
+}
+
+.dd-knot.picked {
+  fill: #3B82F6;
+}
+
+.dd-rubber,
+.dd-knife {
+  fill: none;
+  stroke: #3B82F6;
+  pointer-events: none;
+}
+
+.dd-knife {
+  stroke: #e5484d;
+}
+
+.dd-source {
+  fill: none;
+  stroke: #3B82F6;
+  pointer-events: none;
+}
+
+.dd-painted,
+.dd-ov rect {
+  pointer-events: none;
+}
+
+.dd-ov circle,
+.dd-ov path:not(.dd-knot) {
+  pointer-events: none;
+}
+
+.dd-ov .dd-handle,
+.dd-ov .dd-anchor,
+.dd-ov .dd-corner {
+  pointer-events: all;
+}
+
+.dd-ring {
+  fill: none;
+  stroke: #17131F;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.dd-ring.erase {
+  stroke: #e5484d;
+}
+
+.dd-ring.smooth {
+  stroke: #2FBF71;
+}
+
+.dd-pickbox {
+  fill: none;
+  stroke: #2FBF71;
+  pointer-events: none;
+}
+
+.dd-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dd-tree .gd-swatch {
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.dd-tree {
+  max-height: 40%;
+  overflow: auto;
+}
+
+.dd-paint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 2px 10px;
+}
+
+.dd-paint > span {
+  width: 100%;
+  color: var(--fd-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .dd {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .dd .fd-main {
+    min-height: 360px;
+  }
+
+  .dd .fd-side {
+    grid-column: 1 / -1;
+  }
+
+  .dd .dd-bar {
+    overflow-x: visible;
+  }
+
+  .dd-status {
+    font-size: 11px;
+  }
+}

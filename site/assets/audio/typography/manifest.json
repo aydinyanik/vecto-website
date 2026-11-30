@@ -1,0 +1,68 @@
+{
+  "01.mp3": {
+    "title": "Text in Vecto",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "67fffbe7c14c5568"
+  },
+  "02.mp3": {
+    "title": "Point text",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "7e93214f3c6be827"
+  },
+  "03.mp3": {
+    "title": "Font, Weight and Size",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "798e82c4639c9a90"
+  },
+  "04.mp3": {
+    "title": "Spacing",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5f20e0071bb96212"
+  },
+  "05.mp3": {
+    "title": "Area text",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "2f782a05fd60d601"
+  },
+  "06.mp3": {
+    "title": "Reflow and align",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5668a802f0791b95"
+  },
+  "07.mp3": {
+    "title": "Text on a curve",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "7e0568904d526ed3"
+  },
+  "08.mp3": {
+    "title": "Curve settings",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "631b2baa51ce7a34"
+  },
+  "09.mp3": {
+    "title": "Type it on",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "36ed385a671a0487"
+  },
+  "10.mp3": {
+    "title": "Characters, words or lines",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "1511af47184c6e71"
+  },
+  "11.mp3": {
+    "title": "Still text",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "aee43f57148399e2"
+  }
+}

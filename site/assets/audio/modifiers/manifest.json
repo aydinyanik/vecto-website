@@ -1,0 +1,50 @@
+{
+  "01.mp3": {
+    "title": "What is a modifier?",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "1a070bfcc7e17b92"
+  },
+  "02.mp3": {
+    "title": "Add a Wave",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "81c7576f9c6559a4"
+  },
+  "03.mp3": {
+    "title": "Shape the wave",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "3243837d035fa2c3"
+  },
+  "04.mp3": {
+    "title": "Add a Bend",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "935e45fdb6cb6520"
+  },
+  "05.mp3": {
+    "title": "Order matters",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "11709baf7116e02b"
+  },
+  "06.mp3": {
+    "title": "Twist and Taper",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "e8683d5b7ed6baaa"
+  },
+  "07.mp3": {
+    "title": "Switch a modifier off",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "185c4a68b0949529"
+  },
+  "08.mp3": {
+    "title": "Limit it with a Field",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "b1a888ca700a40db"
+  }
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typography tutorial — Vecto</title>
+<meta name="description" content="Learn Vecto typography hands-on: point and area text, fonts and spacing, text on a curve and type-on animation with the Text Effector.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./faq.css">
+<link rel="stylesheet" href="./tutorial.css">
+<link rel="stylesheet" href="./fields-demo.css">
+<link rel="stylesheet" href="./modifiers-demo.css">
+<link rel="stylesheet" href="./typography-demo.css">
+<script src="./tutorial-player.js" defer></script>
+<script src="./tutorial-typography-steps.js" defer></script>
+<script src="./assets/audio/typography/versions.js" defer></script>
+<script src="./typography-demo.js" defer></script>
+<script src="./tutorial-typography.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="./index.html" aria-label="Vecto home">
+      <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
+      <span class="beta">Beta</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#changelog">Changelog</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="download" href="./index.html#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro tut-intro tut-intro-typography">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./tutorials.html">Tutorials</a> / 07 · Typography</p>
+      <h1>Type that stays type.</h1>
+      <p class="intro-copy">Set point and area text, tune the font and spacing, run a line along a curve and type it on letter by letter. Every step stays editable.</p>
+      <ul class="meta">
+        <li>Beginner</li>
+        <li>About 8 minutes</li>
+        <li>Mouse and keyboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <section class="part" aria-labelledby="lesson-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 1</p>
+        <h2 id="lesson-title">Try it</h2>
+        <p>Press <strong>Play</strong> and follow along. Click inside the demo before you type. Drag numbers sideways to scrub them.</p>
+      </div>
+
+      <div class="tour lesson" id="lesson">
+        <div class="tour-main">
+          <div id="typography-demo"></div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <div class="controls">
+            <button type="button" id="prev" aria-label="Previous lesson">←</button>
+            <button type="button" id="play" class="play">Play</button>
+            <button type="button" id="next" aria-label="Next lesson">→</button>
+            <span class="count" id="count">1 / 11</span>
+            <span class="spacer"></span>
+            <label class="switch">
+              <input type="checkbox" id="voice" checked>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <div class="caption" id="caption" aria-live="polite">
+            <h3 id="cap-title"></h3>
+            <p id="cap-text"></p>
+            <p class="tip" id="cap-tip" hidden></p>
+          </div>
+        </div>
+
+        <ol class="chapters" id="chapters" aria-label="Lessons"></ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="ref-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 2</p>
+        <h2 id="ref-title">Quick reference</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card" style="--accent:#A8F0CF">
+          <h3>Making text</h3>
+          <table>
+            <tr><td>Text</td><td><kbd>T</kbd>; click for point text, drag for area text</td></tr>
+            <tr><td>Text on Curve</td><td><kbd>Shift</kbd>+<kbd>T</kbd>; click a curve, or drag along it</td></tr>
+            <tr><td>Finish</td><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td></tr>
+            <tr><td>Cancel</td><td><kbd>Esc</kbd>; an empty text is removed</td></tr>
+            <tr><td>Edit</td><td>Double-click the text</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#CDBDFF">
+          <h3>Text Properties</h3>
+          <table>
+            <tr><td>Font</td><td>Font, Style, Weight, Font width, Size, Alignment, Justify</td></tr>
+            <tr><td>Character</td><td>Capitalization, Small caps, Position, Slant, Underline</td></tr>
+            <tr><td>Spacing</td><td>Kerning, Letter spacing, Word spacing, Line height, Baseline shift</td></tr>
+            <tr><td>Paragraph</td><td>Space before and after, indents, tab stops, Direction</td></tr>
+            <tr><td>Curve</td><td>Curve Start and End, Normal Offset, Flip Direction, Deform Text</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#FFE26A">
+          <h3>Animating type</h3>
+          <ul>
+            <li>Assign effectors in the text’s Effectors tab. Affect picks Characters, Words or Lines.</li>
+            <li>The Text Effector’s Reveal and Progress type the text on; Caret adds a cursor.</li>
+            <li>It can also replace characters, for scrambles and decoding effects.</li>
+            <li>Edit, Convert to Curves bakes text into outlines. It is then no longer editable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-up" href="./tutorials.html">
+      <p class="eyebrow">Up next</p>
+      <p class="next-title">More tutorials →</p>
+      <p>Color, swatches and animation are on the way.</p>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./index.html" class="footer-logo" aria-label="Vecto home"><svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg></a>
+    <nav aria-label="Footer">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#download">Download</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+      <a href="./index.html#changelog">Changelog</a>
+    </nav>
+    <p>© 2026 Vecto</p>
+  </div>
+</footer>
+</body>
+</html>
