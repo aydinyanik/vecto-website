@@ -944,8 +944,23 @@ window.createConstraintsDemo = function createConstraintsDemo(root, options = {}
     if (ik && tag) {
       ik.textContent = last.info[tag.uid] || '';
     }
-    requestAnimationFrame(tick);
+    schedule();
   }
+  // Only run the live loop while the demo is on screen and the tab is visible.
+  let onScreen = true, rafId = 0;
+  function schedule() {
+    rafId = onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() {
+    if (!rafId && onScreen && !document.hidden) {
+      lastTime = performance.now();
+      schedule();
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; wake(); }).observe(root);
+  }
+  document.addEventListener('visibilitychange', wake);
 
   function setPlaying(on) {
     state.playing = on;
@@ -1435,6 +1450,6 @@ window.createConstraintsDemo = function createConstraintsDemo(root, options = {}
 
   last = evaluate(0, { sims, hist, dt: 1 / 60, t: performance.now() / 1000 });
   render();
-  requestAnimationFrame(tick);
+  schedule();
   return { render, setHighlight };
 };
