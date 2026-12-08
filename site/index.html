@@ -121,10 +121,10 @@ input[type=range]{accent-color:#17131F}
           <div style="display:flex;flex-wrap:wrap">
             <div style="flex:2 1 380px;min-width:0;position:relative;background-color:#FFFFFF;background-image:radial-gradient(#E3DCEF 1.4px, transparent 1.6px);background-size:20px 20px;border-right:2px solid #EAE4F2">
               <svg viewBox="-35 -95 500 270" role="img" aria-label="The Vecto wordmark deformed by a live modifier stack, with its unchanged source outline behind it" style="display:block;width:100%;height:auto">
-                <rect x="{{ bandX }}" y="-95" width="240" height="270" fill="#CDBDFF" opacity="{{ bandOpacity }}" rx="20"></rect>
-                <line x1="{{ bandCenter }}" x2="{{ bandCenter }}" y1="-95" y2="175" stroke="#17131F" stroke-width="1" stroke-dasharray="4 4" opacity="{{ bandOpacity }}"></line>
+                <rect data-a="band" x="{{ bandX }}" y="-95" width="240" height="270" fill="#CDBDFF" opacity="{{ bandOpacity }}" rx="20"></rect>
+                <line data-a="bandline" x1="{{ bandCenter }}" x2="{{ bandCenter }}" y1="-95" y2="175" stroke="#17131F" stroke-width="1" stroke-dasharray="4 4" opacity="{{ bandOpacity }}"></line>
                 <path d="{{ sourceD }}" fill="none" stroke="#17131F" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" fill-rule="evenodd"></path>
-                <path d="{{ liveD }}" fill="#FF4A1C" stroke="#17131F" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"></path>
+                <path data-a="live" d="{{ liveD }}" fill="#FF4A1C" stroke="#17131F" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"></path>
               </svg>
               <div style="position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px">
                 <span style="display:flex;align-items:center;gap:6px;background:#FFFFFF;border:2px solid #17131F;border-radius:999px;padding:3px 9px"><span style="width:14px;border-top:1.5px dashed #17131F"></span>Source · unchanged</span>
@@ -154,7 +154,7 @@ input[type=range]{accent-color:#17131F}
                   <span>Linear field → Wave</span>
                   <button type="button" onClick="{{ toggleSweep }}" aria-pressed="{{ sweeping }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:2px solid #17131F;background:{{ sweepBg }};border-radius:999px;padding:2px 9px;cursor:pointer;color:#17131F">{{ sweepLabel }}</button>
                 </div>
-                <input type="range" min="0" max="100" value="{{ fieldVal }}" onChange="{{ onField }}" aria-label="Field position" style="width:100%;margin:0">
+                <input type="range" min="0" max="100" data-a="fieldslider" value="{{ fieldVal }}" onChange="{{ onField }}" aria-label="Field position" style="width:100%;margin:0">
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@ input[type=range]{accent-color:#17131F}
           </sc-for>
         </div>
         <div onPointerMove="{{ onGridMove }}" onPointerLeave="{{ onGridLeave }}" role="img" aria-label="A grid of square clones reacting to a radial field under the pointer" style="position:relative;padding:clamp(14px,2.5vw,28px);background:#FFFFFF;touch-action:pan-y">
-          <div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:0">
+          <div data-a="cells" style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:0">
             <sc-for list="{{ cells }}" as="c" hint-placeholder-count="112">
               <div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center">
                 <div style="width:48%;height:48%;border:2px solid #17131F;background:{{ c.bg }};border-radius:{{ c.r }};transform:{{ c.tf }};box-shadow:{{ c.sh }}"></div>
@@ -195,7 +195,7 @@ input[type=range]{accent-color:#17131F}
             </sc-for>
           </div>
         </div>
-        <div style="padding:10px 16px;border-top:2px solid #EAE4F2;font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Cloner · 14 × 8 · move the pointer</span><span>field strength {{ fieldPeak }}</span></div>
+        <div style="padding:10px 16px;border-top:2px solid #EAE4F2;font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Cloner · 14 × 8 · move the pointer</span><span data-a="peak">field strength {{ fieldPeak }}</span></div>
       </div>
     </div>
   </div>
@@ -324,14 +324,14 @@ input[type=range]{accent-color:#17131F}
             <rect x="20" y="36" width="130" height="60" rx="14" fill="#FFFFFF" stroke="#17131F" stroke-width="2.5"></rect>
             <path d="M20 58V50Q20 36 34 36H136Q150 36 150 50V58Z" fill="#CDBDFF" stroke="#17131F" stroke-width="2.5"></path>
             <text x="32" y="52" font-size="12" font-weight="700" fill="#17131F">TIME</text>
-            <text x="32" y="82" font-size="13" fill="#17131F">frame {{ frame }}</text>
+            <text x="32" y="82" font-size="13" fill="#17131F" data-a="frame">frame {{ frame }}</text>
             <circle cx="150" cy="66" r="6" fill="#C4F000" stroke="#17131F" stroke-width="2"></circle>
           </g>
           <g>
             <rect x="230" y="36" width="150" height="60" rx="14" fill="#FFFFFF" stroke="#17131F" stroke-width="2.5"></rect>
             <path d="M230 58V50Q230 36 244 36H366Q380 36 380 50V58Z" fill="#CDBDFF" stroke="#17131F" stroke-width="2.5"></path>
             <text x="242" y="52" font-size="12" font-weight="700" fill="#17131F">SINE WAVE</text>
-            <text x="242" y="82" font-size="13" fill="#17131F">out {{ noiseOut }}</text>
+            <text x="242" y="82" font-size="13" fill="#17131F" data-a="noise">out {{ noiseOut }}</text>
             <circle cx="230" cy="66" r="6" fill="#FFFFFF" stroke="#17131F" stroke-width="2"></circle>
             <circle cx="380" cy="66" r="6" fill="#C4F000" stroke="#17131F" stroke-width="2"></circle>
           </g>
@@ -347,11 +347,11 @@ input[type=range]{accent-color:#17131F}
             <path d="M440 134V126Q440 112 454 112H606Q620 112 620 126V134Z" fill="#FFB8D9" stroke="#17131F" stroke-width="2.5"></path>
             <text x="452" y="128" font-size="12" font-weight="700" fill="#17131F">MULTIPLY → WRITE</text>
             <text x="452" y="156" font-size="13" fill="#17131F">Rounding.radius</text>
-            <text x="452" y="176" font-size="13" font-weight="700" fill="#17131F">= {{ radiusOut }} px</text>
+            <text x="452" y="176" font-size="13" font-weight="700" fill="#17131F" data-a="radius">= {{ radiusOut }} px</text>
             <circle cx="440" cy="140" r="6" fill="#FFFFFF" stroke="#17131F" stroke-width="2"></circle>
             <circle cx="440" cy="168" r="6" fill="#FFFFFF" stroke="#17131F" stroke-width="2"></circle>
           </g>
-          <rect x="495" y="212" width="72" height="72" rx="{{ radiusPx }}" fill="#FF4A1C" stroke="#17131F" stroke-width="2.5"></rect>
+          <rect x="495" y="212" width="72" height="72" data-a="radiusrect" rx="{{ radiusPx }}" fill="#FF4A1C" stroke="#17131F" stroke-width="2.5"></rect>
         </svg>
       </div>
       <div style="padding:12px 16px;border-top:2px solid #EAE4F2;font-family:'JetBrains Mono',monospace;font-size:12px">{{ graphNote }}</div>
@@ -512,12 +512,11 @@ class Component extends DCLogic {
   state = {
     showIndex: 0,
     stack: [{ id: 'wave', name: 'Wave', on: true, amt: 0.7 }, { id: 'bend', name: 'Bend', on: true, amt: 0.3 }, { id: 'twist', name: 'Twist', on: false, amt: 0.5 }, { id: 'taper', name: 'Taper', on: true, amt: 0.35 }],
-    t: 0, fieldPos: 0.3, sweep: true, width: 1440, menu: false,
-    ptr: { x: 0.5, y: 0.5 }, ptrActive: false,
+    fieldPos: 0.3, sweep: true, width: 1440, menu: false,
     drives: { scale: true, rotation: false, rounding: true, color: true, glow: false },
     master: 0, graphOn: true, stage: 0
   };
-  vis = {}; refs = {}; blobCache = {}; pauseUntil = 0;
+  anim = { t: 0, ptr: { x: 0.5, y: 0.5 }, ptrActive: false }; vis = {}; refs = {}; blobCache = {}; pauseUntil = 0;
   componentDidMount() {
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (this.reduced) this.setState({ sweep: false });
@@ -541,10 +540,9 @@ class Component extends DCLogic {
       const dt = acc; acc = 0;
       const auto = this.props.autoplayDemos ?? true;
       if (auto && !this.reduced && !document.hidden && (this.vis.hero || this.vis.fields || this.vis.nodes)) {
-        this.setState(s => {
-          const t = s.t + dt;
-          return { t, fieldPos: s.sweep ? 0.5 + 0.5 * Math.sin(t * 0.7) : s.fieldPos, ptr: s.ptrActive ? s.ptr : { x: 0.5 + 0.36 * Math.sin(t * 0.6), y: 0.5 + 0.32 * Math.sin(t * 0.9 + 1) } };
-        });
+        // Advance time outside React state and patch only the animated nodes; a setState here re-rendered the whole page every frame.
+        this.anim.t += dt;
+        this.paint();
       }
       this.raf = requestAnimationFrame(loop);
     };
@@ -620,23 +618,24 @@ class Component extends DCLogic {
       e('path', { d: 'M44 46H52L60 66L68 46H76L65 72Q64 75 61 75H59Q56 75 55 72Z', fill: '#17131F' }));
     return this._st;
   }
-  move(i, dir) { this.setState(s => { const st = s.stack.slice(), j = i + dir; if (j < 0 || j >= st.length) return null; [st[i], st[j]] = [st[j], st[i]]; return { stack: st }; }); }
-  renderVals() {
-    const s = this.state;
-    const dark = (this.props.screenshotTheme ?? 'Light') === 'Neutral Dark';
-    const themeKey = dark ? 'neutral-dark' : 'light', themeLabel = dark ? 'Neutral Dark' : 'Light';
-    const fc = s.fieldPos * 430;
+  cur() {
+    const s = this.state, a = this.anim, t = a.t;
+    return { t, fieldPos: s.sweep ? 0.5 + 0.5 * Math.sin(t * 0.7) : s.fieldPos,
+      ptr: a.ptrActive ? a.ptr : { x: 0.5 + 0.36 * Math.sin(t * 0.6), y: 0.5 + 0.32 * Math.sin(t * 0.9 + 1) } };
+  }
+  heroVals(s, c) {
+    const fc = c.fieldPos * 430;
     const f = x => { const v = Math.max(0, 1 - Math.abs(x - fc) / 120); return v * v * (3 - 2 * v); };
     const active = s.stack.filter(m => m.on);
     const toD = polys => polys.map(pl => 'M' + pl.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z').join('');
-    const live = POLYS.map(pl => pl.map(p => active.reduce((q, m) => MODS[m.id](q, m.amt, s.t, f), p)));
-    const waveOn = s.stack.find(m => m.id === 'wave').on;
-
+    return { fc, active, liveD: toD(POLYS.map(pl => pl.map(p => active.reduce((q, m) => MODS[m.id](q, m.amt, c.t, f), p)))) };
+  }
+  gridVals(s, c) {
     const cols = 14, rows = 8, d = s.drives, cells = [];
     let peak = 0;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const cx = (c + 0.5) / cols, cy = (r + 0.5) / rows;
-      const dist = Math.hypot((cx - s.ptr.x) * 1.75, cy - s.ptr.y);
+    for (let r = 0; r < rows; r++) for (let col = 0; col < cols; col++) {
+      const cx = (col + 0.5) / cols, cy = (r + 0.5) / rows;
+      const dist = Math.hypot((cx - c.ptr.x) * 1.75, cy - c.ptr.y);
       const v = Math.max(0, 1 - dist / 0.42), e = v * v * (3 - 2 * v); peak = Math.max(peak, e);
       const sc = d.scale ? 0.6 + e * 1.05 : 1, rot = d.rotation ? e * 135 : 0;
       cells.push({
@@ -646,10 +645,52 @@ class Component extends DCLogic {
         sh: d.glow && e > 0.05 ? `0 0 ${(e * 18).toFixed(0)}px ${(e * 5).toFixed(0)}px rgba(255,212,59,${(e * 0.95).toFixed(2)})` : 'none'
       });
     }
+    return { cells, peak };
+  }
+  graphVals(s, c) {
+    const noise = 0.5 + 0.5 * Math.sin(c.t * 2.2);
+    return { frame: Math.floor(c.t * 30) % 900, noise, radius: s.graphOn ? 12 * noise : 12 };
+  }
+  // Writes the time/pointer-driven values straight into the DOM for whichever demos are on screen.
+  paint() {
+    const s = this.state, c = this.cur(), q = (root, k) => root && root.querySelector('[data-a="' + k + '"]');
+    const set = (el, a, v) => { if (el && el.getAttribute(a) !== v) el.setAttribute(a, v); };
+    const txt = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
+    if (this.vis.hero && this.refs.hero) {
+      const h = this.refs.hero, hv = this.heroVals(s, c);
+      set(q(h, 'band'), 'x', (hv.fc - 120).toFixed(1));
+      const bl = q(h, 'bandline'); set(bl, 'x1', hv.fc.toFixed(1)); set(bl, 'x2', hv.fc.toFixed(1));
+      set(q(h, 'live'), 'd', hv.liveD);
+      const sl = q(h, 'fieldslider'), fv = String(Math.round(c.fieldPos * 100));
+      if (sl && document.activeElement !== sl && sl.value !== fv) sl.value = fv;
+    }
+    if (this.vis.fields && this.refs.fields) {
+      const g = this.refs.fields, gv = this.gridVals(s, c), box = q(g, 'cells');
+      if (box) gv.cells.forEach((cell, i) => {
+        const el = box.children[i] && box.children[i].firstElementChild; if (!el) return;
+        const st = el.style; st.background = cell.bg; st.borderRadius = cell.r; st.transform = cell.tf; st.boxShadow = cell.sh;
+      });
+      txt(q(g, 'peak'), 'field strength ' + gv.peak.toFixed(2));
+    }
+    if (this.vis.nodes && this.refs.nodes) {
+      const n = this.refs.nodes, nv = this.graphVals(s, c);
+      txt(q(n, 'frame'), 'frame ' + nv.frame);
+      txt(q(n, 'noise'), 'out ' + nv.noise.toFixed(2));
+      txt(q(n, 'radius'), '= ' + nv.radius.toFixed(1) + ' px');
+      set(q(n, 'radiusrect'), 'rx', (nv.radius * 1.5).toFixed(1));
+    }
+  }
+  move(i, dir) { this.setState(s => { const st = s.stack.slice(), j = i + dir; if (j < 0 || j >= st.length) return null; [st[i], st[j]] = [st[j], st[i]]; return { stack: st }; }); }
+  renderVals() {
+    const s = this.state;
+    const dark = (this.props.screenshotTheme ?? 'Light') === 'Neutral Dark';
+    const themeKey = dark ? 'neutral-dark' : 'light', themeLabel = dark ? 'Neutral Dark' : 'Light';
+    const c = this.cur(), d = s.drives;
+    const { fc, active, liveD } = this.heroVals(s, c);
+    const waveOn = s.stack.find(m => m.id === 'wave').on;
+    const { cells, peak } = this.gridVals(s, c);
     const driveDefs = [['scale', 'Clone scale'], ['rotation', 'Clone rotation'], ['rounding', 'Rounding modifier'], ['color', 'Material color'], ['glow', 'Glow FX']];
-    const frame = Math.floor(s.t * 30) % 900;
-    const noise = 0.5 + 0.5 * Math.sin(s.t * 2.2);
-    const radius = s.graphOn ? 12 * noise : 12;
+    const { frame, noise, radius } = this.graphVals(s, c);
     const narrow = s.width < 860;
     const pickStage = i => () => { this.pauseUntil = Date.now() + 9000; this.setState({ stage: i }); };
     return {
@@ -659,7 +700,7 @@ class Component extends DCLogic {
       blobsNodes: this.blobs('nodes', 'b'), blobsCta: this.blobs('cta', 'hero'), procedural: this.proceduralEl(),
       wide: !narrow, narrow, showMenu: narrow && s.menu, menuOpen: s.menu ? 'true' : 'false', menuLabel: s.menu ? 'Close' : 'Menu',
       toggleMenu: () => this.setState(x => ({ menu: !x.menu })), closeMenu: () => this.setState({ menu: false }),
-      sourceD: WORD.join(''), liveD: toD(live),
+      sourceD: WORD.join(''), liveD,
       bandX: (fc - 120).toFixed(1), bandCenter: fc.toFixed(1), bandOpacity: waveOn ? 0.7 : 0.2,
       activeCount: active.length,
       stackRows: s.stack.map((m, i) => ({
@@ -670,14 +711,14 @@ class Component extends DCLogic {
         up: () => this.move(i, -1), down: () => this.move(i, 1),
         onAmt: e => { const v = +e.target.value / 100; this.setState(x => ({ stack: x.stack.map(q => q.id === m.id ? { ...q, amt: v } : q) })); }
       })),
-      fieldVal: Math.round(s.fieldPos * 100),
+      fieldVal: Math.round(c.fieldPos * 100),
       onField: e => this.setState({ fieldPos: +e.target.value / 100, sweep: false }),
       sweeping: s.sweep ? 'true' : 'false', sweepLabel: s.sweep ? 'SWEEP ON' : 'SWEEP OFF', sweepBg: s.sweep ? '#C4F000' : '#FFFFFF',
       toggleSweep: () => this.setState(x => ({ sweep: this.reduced ? false : !x.sweep })),
       driveChips: driveDefs.map(([k, label]) => ({ label, on: d[k] ? 'true' : 'false', bg: d[k] ? '#C4F000' : '#FFFFFF', toggle: () => this.setState(x => ({ drives: { ...x.drives, [k]: !x.drives[k] } })) })),
       cells, fieldPeak: peak.toFixed(2),
-      onGridMove: e => { const r = e.currentTarget.getBoundingClientRect(); this.setState({ ptrActive: true, ptr: { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height } }); },
-      onGridLeave: () => this.setState({ ptrActive: false }),
+      onGridMove: e => { const r = e.currentTarget.getBoundingClientRect(); this.anim.ptrActive = true; this.anim.ptr = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; this.paint(); },
+      onGridLeave: () => { this.anim.ptrActive = false; this.paint(); },
       masterColor: SWATCHES[s.master][0],
       swatches: SWATCHES.map(([color, label], i) => ({ color, label: 'Master fill ' + label, on: s.master === i ? 'true' : 'false', ring: s.master === i ? '0 0 0 3px #FFE26A, 0 0 0 5.5px #17131F' : 'none', pick: () => this.setState({ master: i }) })),
       branches: BRANCHES.map((b, i) => { const lit = s.stage > i; return { ...b, bg: lit ? b.on : '#FFFFFF', op: lit ? 1 : 0.4, tf: s.stage === i + 1 ? 'translateX(6px) rotate(-0.6deg)' : 'none' }; }),
