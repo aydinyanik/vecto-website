@@ -44,11 +44,20 @@ window.TUTORIALS = [
   { track: 'design', title: 'Color, swatches and patterns', level: 'Beginner', text: 'Swatch libraries, ASE files, global swatches, gradients and Pattern fills.' },
   { track: 'design', title: 'Node graphs and materials', level: 'Advanced', text: 'Procedural materials, the shader graph and texture maps, step by step.' },
 
-  { track: 'motion', title: 'Animation basics', level: 'Beginner', text: 'Keys, the timeline, F-curves and playback.' },
-  { track: 'motion', title: 'Constraints', level: 'Intermediate', text: 'Parent, Transform, Aim and IK tags, and how they stack.' },
+  {
+    track: 'motion', title: 'Animation basics', href: './tutorial-animation.html', level: 'Beginner', minutes: 10,
+    text: 'Set Key, Auto Key and playback, retiming in the Dope Sheet, and Spline, Linear and Step in F-curves.',
+  },
+  {
+    track: 'motion', title: 'Constraints', href: './tutorial-constraints.html', level: 'Intermediate', minutes: 12,
+    text: 'Aim, Transform and Parent tags, offsets and weights, how tags stack, Spring, IK Chain and Bake Transforms.',
+  },
   { track: 'motion', title: '2D physics', level: 'Intermediate', text: 'Rigid and soft bodies, forces and joints.' },
   { track: 'motion', title: 'Audio', level: 'Intermediate', text: 'Audio FX tags and Fields driven by sound.' },
-  { track: 'motion', title: 'Effects and compositing', level: 'Intermediate', text: 'The live FX stack, masks, depth of field, motion blur and lens flares.' },
+  {
+    track: 'motion', title: 'Effects and compositing', href: './tutorial-effects.html', level: 'Intermediate', minutes: 14,
+    text: 'The order FX run in, Compositing, FX Groups as branches, Repeat with an Index Field and FX Reference.',
+  },
 
   { track: 'paint', title: 'Painting', level: 'Beginner', text: 'Brushes, the Color Mixer, Color Sets and the Fill tool.' },
   { track: 'paint', title: 'Pixel illustration and cel animation', level: 'Intermediate', text: 'Pixel art, Drawing Layers and the Xsheet.' },

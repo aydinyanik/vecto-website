@@ -1,0 +1,74 @@
+{
+  "01.mp3": {
+    "title": "Animation in Vecto",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "46f0889d3e312709"
+  },
+  "02.mp3": {
+    "title": "Your first key",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "995a3b7b7d0cda62"
+  },
+  "03.mp3": {
+    "title": "A second key",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "b938427cf20cc0df"
+  },
+  "04.mp3": {
+    "title": "Play it with Space",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "253dd8acf77114b6"
+  },
+  "05.mp3": {
+    "title": "Step through time",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "c83619a482efa6ca"
+  },
+  "06.mp3": {
+    "title": "Key one value",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "eb0d3dc7aeba1ec7"
+  },
+  "07.mp3": {
+    "title": "Auto Key",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "86128fee18f3d059"
+  },
+  "08.mp3": {
+    "title": "Retime in the Dope Sheet",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "9a7737ca74ea7269"
+  },
+  "09.mp3": {
+    "title": "F-curves",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "8c9dd0f08a74fcb2"
+  },
+  "10.mp3": {
+    "title": "Spline, Linear and Step",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5a1d8329c7108bcf"
+  },
+  "11.mp3": {
+    "title": "Easing",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "eac2b834549660c9"
+  },
+  "12.mp3": {
+    "title": "Delete keys",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "7dc5dcf1dc9fd7c2"
+  }
+}
