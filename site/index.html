@@ -96,16 +96,16 @@ input[type=range]{accent-color:#17131F}
 <section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;overflow:hidden;background:#FFE26A">
   <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsHero }}</div>
   <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(40px,7vw,96px) clamp(16px,3.5vw,48px) clamp(48px,7vw,96px)">
-    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;padding:6px 14px;margin-bottom:24px;transform:rotate(-2deg)">Vector design + motion · Open beta</span>
+    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;padding:6px 14px;margin-bottom:24px;transform:rotate(-2deg)">Vector design + motion · Closed beta</span>
     <h1 aria-label="Fully Procedural" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(48px,7.4vw,112px);line-height:0.95;letter-spacing:-0.04em;margin:0 0 clamp(28px,4vw,48px)"><span aria-hidden="true">Fully </span><span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.01em;white-space:nowrap">{{ procedural }}</span></h1>
 
     <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:flex-start">
       <div style="flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;gap:24px">
         <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.45;font-weight:500;margin:0;text-wrap:pretty">Draw, generate, paint, rig, simulate and animate in one document. Every shape, modifier, effect, clone and keyframe stays editable until you export.</p>
-        <a href="#download" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;background:#FF4A1C;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Download the open beta <download-platform-icon></download-platform-icon></a>
+        <a href="#download" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;background:#FF4A1C;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Closed beta · Not downloadable yet</a>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500">
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="windows" compact aria-hidden="true"></download-platform-icon>Windows</span>
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="macos" compact aria-hidden="true"></download-platform-icon>macOS</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="macos" compact aria-hidden="true"></download-platform-icon>macOS (not yet)</span>
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="linux" compact aria-hidden="true"></download-platform-icon>Linux</span>
           <span style="padding:5px 4px">Free and open source</span>
         </div>
@@ -393,13 +393,12 @@ input[type=range]{accent-color:#17131F}
   </div>
 </section>
 
-<section id="download" data-screen-label="Try the open beta" style="position:relative;overflow:hidden;background:#FF4A1C">
+<section id="download" data-screen-label="Closed beta" style="position:relative;overflow:hidden;background:#FF4A1C">
   <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsCta }}</div>
   <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(80px,11vw,160px) clamp(16px,3.5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.6vw,32px)">
-    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,10vw,156px);line-height:0.88;letter-spacing:-0.05em;margin:0">Try the open <span style="display:inline-block;background:#FFE26A;border:3px solid #17131F;border-radius:0.2em;padding:0 0.14em 0.06em;transform:rotate(3deg);box-shadow:0.06em 0.06em 0 #17131F;transition:transform .35s cubic-bezier(.34,1.8,.64,1)" style-hover="transform:rotate(-4deg) scale(1.06)">beta.</span></h2>
-    <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.5;font-weight:500;margin:0;max-width:34ch;text-wrap:pretty">Free and open source, on Windows, macOS and Linux. Expect rough edges, and <a href="https://github.com/aydinyanik/vecto/issues" target="_blank" rel="noopener" style="color:inherit;font-weight:700">tell us what breaks</a>.</p>
-    <a href="#download" style="display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 32px;background:#FFFFFF;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:19px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Download the open beta <download-platform-icon></download-platform-icon></a>
-    <download-platform-select></download-platform-select>
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,10vw,156px);line-height:0.88;letter-spacing:-0.05em;margin:0">In closed <span style="display:inline-block;background:#FFE26A;border:3px solid #17131F;border-radius:0.2em;padding:0 0.14em 0.06em;transform:rotate(3deg);box-shadow:0.06em 0.06em 0 #17131F;transition:transform .35s cubic-bezier(.34,1.8,.64,1)" style-hover="transform:rotate(-4deg) scale(1.06)">beta.</span></h2>
+    <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.5;font-weight:500;margin:0;max-width:34ch;text-wrap:pretty">Vecto is in closed beta and can’t be downloaded yet. It will be free and open source for Windows and Linux. A macOS build isn’t ready yet: I don’t have a Mac, and I can’t port Vecto’s renderer to Metal without Apple’s support. Found a problem in the beta? <a href="https://github.com/aydinyanik/vecto/issues" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Report a bug</a>.</p>
+    <a href="https://discord.gg/h2N8R77TS" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 32px;background:#FFFFFF;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:19px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Join the Discord for updates</a>
   </div>
 </section>
 </main>
@@ -617,7 +616,7 @@ class Component extends DCLogic {
       e('circle', { cx: 60, cy: 60, r: 57, fill: '#C4F000', stroke: '#17131F', strokeWidth: 3 }),
       e('defs', null, e('path', { id: 'vb-circ', d: 'M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0' })),
       e('text', { fontFamily: 'JetBrains Mono, monospace', fontSize: 11.5, fontWeight: 700, letterSpacing: 2.2, fill: '#17131F' },
-        e('textPath', { href: '#vb-circ' }, 'OPEN SOURCE · FREE · BETA · ')),
+        e('textPath', { href: '#vb-circ' }, 'OPEN SOURCE · FREE · SOON · ')),
       e('path', { d: 'M44 46H52L60 66L68 46H76L65 72Q64 75 61 75H59Q56 75 55 72Z', fill: '#17131F' }));
     return this._st;
   }
