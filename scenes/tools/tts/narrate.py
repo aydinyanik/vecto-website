@@ -62,6 +62,18 @@ TUTORIALS = {
         "steps": SITE / "tutorial-typography-steps.js",
         "audio": SITE / "assets" / "audio" / "typography",
     },
+    "animation": {
+        "steps": SITE / "tutorial-animation-steps.js",
+        "audio": SITE / "assets" / "audio" / "animation",
+    },
+    "constraints": {
+        "steps": SITE / "tutorial-constraints-steps.js",
+        "audio": SITE / "assets" / "audio" / "constraints",
+    },
+    "effects": {
+        "steps": SITE / "tutorial-effects-steps.js",
+        "audio": SITE / "assets" / "audio" / "effects",
+    },
 }
 
 SAMPLE_VOICES = [

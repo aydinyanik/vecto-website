@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constraints tutorial — Vecto</title>
+<meta name="description" content="Learn Vecto constraints hands-on: Aim, Transform and Parent tags, targets, offsets and weights, how tags stack, Spring and Delay, IK Chains and Bake Transforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./faq.css">
+<link rel="stylesheet" href="./tutorial.css">
+<link rel="stylesheet" href="./fields-demo.css">
+<link rel="stylesheet" href="./animation-demo.css">
+<link rel="stylesheet" href="./constraints-demo.css">
+<script src="./tutorial-player.js" defer></script>
+<script src="./tutorial-constraints-steps.js" defer></script>
+<script src="./assets/audio/constraints/versions.js" defer></script>
+<script src="./constraints-demo.js" defer></script>
+<script src="./tutorial-constraints.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="./index.html" aria-label="Vecto home">
+      <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
+      <span class="beta">Beta</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#changelog">Changelog</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="download" href="./index.html#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro tut-intro tut-intro-constraints">
+    <div class="wrap">
+      <p class="eyebrow"><a href="./tutorials.html">Tutorials</a> / 09 · Constraints</p>
+      <h1>Let things follow.</h1>
+      <p class="intro-copy">Make objects aim at, follow and chase each other with constraint tags, then stack them, bend an arm with IK and bake the result to keys.</p>
+      <ul class="meta">
+        <li>Intermediate</li>
+        <li>About 12 minutes</li>
+        <li>Mouse and keyboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <section class="part" aria-labelledby="lesson-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 1</p>
+        <h2 id="lesson-title">Try it</h2>
+        <p>Press <strong>Play</strong> and follow along. Drag objects on the canvas, drag rows in the Object Manager and drag numbers sideways to scrub them. <a href="./tutorial-animation.html">Animation basics</a> covers keys and the timeline.</p>
+      </div>
+
+      <div class="tour lesson" id="lesson">
+        <div class="tour-main">
+          <div id="constraints-demo"></div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <div class="controls">
+            <button type="button" id="prev" aria-label="Previous lesson">←</button>
+            <button type="button" id="play" class="play">Play</button>
+            <button type="button" id="next" aria-label="Next lesson">→</button>
+            <span class="count" id="count">1 / 12</span>
+            <span class="spacer"></span>
+            <label class="switch">
+              <input type="checkbox" id="voice" checked>
+              <span>Voice</span>
+            </label>
+          </div>
+
+          <div class="caption" id="caption" aria-live="polite">
+            <h3 id="cap-title"></h3>
+            <p id="cap-text"></p>
+            <p class="tip" id="cap-tip" hidden></p>
+          </div>
+        </div>
+
+        <ol class="chapters" id="chapters" aria-label="Lessons"></ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="ref-title">
+      <div class="part-head">
+        <p class="eyebrow">Part 2</p>
+        <h2 id="ref-title">Quick reference</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card" style="--accent:#FFE26A">
+          <h3>Adding constraints</h3>
+          <table>
+            <tr><td>Add a tag</td><td>Create › Tags › Constraints</td></tr>
+            <tr><td>From an object</td><td>Right-click it on the canvas or in the Object Manager</td></tr>
+            <tr><td>Pick a target</td><td>Eyedropper, or drop an Object Manager row on the field</td></tr>
+            <tr><td>New Null target</td><td><b>+</b> next to the target field</td></tr>
+            <tr><td>Add IK</td><td>Create › Objects › Rig › Add IK</td></tr>
+            <tr><td>Bake to keys</td><td>Constraints › Bake Transforms…</td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#A8F0CF">
+          <h3>Targets and stacking</h3>
+          <table>
+            <tr><td>Keep the object in place</td><td>Set Offset</td></tr>
+            <tr><td>Snap onto the target</td><td>Reset Offset</td></tr>
+            <tr><td>Blend targets</td><td>Add Target, then Weight</td></tr>
+            <tr><td>Switch without a jump</td><td>The pin button</td></tr>
+            <tr><td>Evaluation order</td><td>Top to bottom; drag rows to reorder</td></tr>
+            <tr><td>Copy to another object</td><td><kbd>Alt</kbd>+drag the tag row</td></tr>
+            <tr><td>Key on and off</td><td><kbd>Alt</kbd>+click the row's switch</td></tr>
+            <tr><td>Remove</td><td><kbd>Delete</kbd></td></tr>
+          </table>
+        </div>
+        <div class="ref-card" style="--accent:#CDBDFF">
+          <h3>Constraint kinds</h3>
+          <table>
+            <tr><td>Transform, Parent</td><td>Follow targets with an offset</td></tr>
+            <tr><td>Aim</td><td>Turn an axis toward a target</td></tr>
+            <tr><td>Limit, Distance</td><td>Keep within ranges or a distance</td></tr>
+            <tr><td>Path Follow, Attach</td><td>Ride along or stick to a curve</td></tr>
+            <tr><td>Spring, Delay</td><td>Follow with bounce or a time lag</td></tr>
+            <tr><td>Spring Chain</td><td>Secondary motion for hair and tails</td></tr>
+            <tr><td>IK Chain</td><td>Bend Bones to reach a target</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-up" href="./tutorial-effects.html">
+      <p class="eyebrow">Up next</p>
+      <p class="next-title">Effects and compositing →</p>
+      <p>Stack FX, branch them with FX Groups and repeat them with an Index Field.</p>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./index.html" class="footer-logo" aria-label="Vecto home"><svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg></a>
+    <nav aria-label="Footer">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#download">Download</a>
+      <a href="./tutorials.html">Tutorials</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./about.html">About</a>
+      <a href="./index.html#changelog">Changelog</a>
+    <a href="https://github.com/aydinyanik/vecto" class="discord github" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a><a href="https://discord.gg/h2N8R77TS" class="discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>Discord</a></nav>
+    <p>© 2026 Vecto · Free and open source under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" style="color:inherit">GPL-3.0</a></p>
+  </div>
+</footer>
+</body>
+</html>

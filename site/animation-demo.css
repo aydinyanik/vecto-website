@@ -1,0 +1,686 @@
+/* Animation demo. Shares the editor look of fields-demo.css (.fd classes)
+   and the separator of typography-demo.css (.td-sep). */
+
+.fd.ad {
+  height: clamp(640px, 86vh, 800px);
+  grid-template-columns: minmax(0, 1fr) 260px;
+}
+
+.ad .fd-svg {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+/* ---------- Canvas ---------- */
+
+.ad-path {
+  fill: none;
+  stroke: #FF9A2E;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.ad-path-dot {
+  fill: #FF9A2E;
+  pointer-events: none;
+}
+
+.ad-path-key {
+  fill: #fff;
+  stroke: #FF9A2E;
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+.ad-obj {
+  cursor: move;
+}
+
+.ad-ball {
+  fill: #5B8DEF;
+}
+
+.ad-ball-half {
+  fill: #A8F0CF;
+}
+
+.ad-ball-dot {
+  fill: #17131F;
+}
+
+.ad-ball-edge {
+  fill: none;
+  stroke: #17131F;
+  stroke-width: 2.5;
+}
+
+.ad-bbox {
+  fill: none;
+  stroke: #5B8DEF;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+/* ---------- Timeline ---------- */
+
+.ad-timeline {
+  display: flex;
+  flex-direction: column;
+  height: 292px;
+  flex: none;
+  background: var(--fd-panel);
+  border-top: 1px solid var(--fd-border);
+}
+
+.ad-transport {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 38px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--fd-border);
+  overflow-x: auto;
+}
+
+.ad-transport button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 5px 7px;
+  background: var(--fd-raised);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ad-transport button:hover {
+  background: var(--fd-select);
+}
+
+.ad-transport .fd-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ad-transport .ad-play {
+  padding: 5px 12px;
+  background: #3b6e4c;
+}
+
+.ad-frame {
+  flex: none;
+  min-width: 64px;
+  margin: 0 4px 0 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--fd-muted);
+}
+
+.ad-frame b {
+  color: var(--fd-text);
+}
+
+.ad-setkey .fd-icon {
+  color: #ffd23f;
+}
+
+.ad-rec {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #c94545;
+}
+
+.ad-autokey[aria-pressed="true"] {
+  background: #8f2c2c !important;
+}
+
+.ad-autokey[aria-pressed="true"] .ad-rec {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+/* Auto Key on: a moving red dashed border around the canvas, as in Vecto. */
+@keyframes ad-march {
+  to {
+    background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px;
+  }
+}
+
+.ad .fd-main {
+  position: relative;
+}
+
+.ad.autokey .ad-canvas-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #e04545 50%, transparent 50%) 0 0 / 16px 3px repeat-x,
+    linear-gradient(90deg, #e04545 50%, transparent 50%) 0 100% / 16px 3px repeat-x,
+    linear-gradient(0deg, #e04545 50%, transparent 50%) 0 0 / 3px 16px repeat-y,
+    linear-gradient(0deg, #e04545 50%, transparent 50%) 100% 0 / 3px 16px repeat-y;
+  animation: ad-march .8s linear infinite;
+}
+
+.ad-canvas-wrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-height: 150px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad.autokey .ad-canvas-wrap::after {
+    animation: none;
+  }
+}
+
+.ad-fps {
+  flex: none;
+  font-size: 12px;
+  color: var(--fd-muted);
+}
+
+.ad-editor-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ad-editor-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 5px 8px 0;
+}
+
+.ad-view {
+  padding: 4px 10px !important;
+  border-radius: 5px 5px 0 0 !important;
+  background: var(--fd-raised) !important;
+  color: var(--fd-muted) !important;
+  font-size: 12px;
+}
+
+.ad-view[aria-selected="true"] {
+  background: var(--fd-bg) !important;
+  color: var(--fd-text) !important;
+}
+
+.ad-editor {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  background: var(--fd-bg);
+}
+
+.ad-channels {
+  position: relative;
+  border-right: 1px solid var(--fd-border);
+  overflow: hidden;
+}
+
+.ad-channel,
+.ad-channel-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ad-channel .fd-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ad-channel.summary {
+  font-weight: 700;
+}
+
+.ad-channel-head {
+  color: var(--fd-muted);
+  font-weight: 700;
+}
+
+.ad-pick {
+  text-align: left;
+  border-radius: 0 !important;
+}
+
+.ad-pick:hover {
+  background: var(--fd-raised) !important;
+}
+
+.ad-pick.active {
+  background: var(--fd-select) !important;
+}
+
+.ad-pick.empty span {
+  color: var(--fd-muted);
+}
+
+.ad-pick i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.ad-graph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: default;
+}
+
+.ad-ruler {
+  fill: var(--fd-panel);
+  cursor: ew-resize;
+}
+
+.ad-tick {
+  stroke: #6a6a6a;
+  pointer-events: none;
+}
+
+.ad-tick-label {
+  fill: var(--fd-muted);
+  font: 10px 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+
+.ad-grid {
+  stroke: #2e2e2e;
+  pointer-events: none;
+}
+
+.ad-grid.minor {
+  stroke: #252525;
+}
+
+.ad-row {
+  fill: transparent;
+}
+
+.ad-row.odd {
+  fill: rgba(255, 255, 255, .025);
+}
+
+.ad-hold {
+  fill: #555;
+  pointer-events: none;
+}
+
+.ad-key {
+  fill: #cfcfcf;
+  stroke: #111;
+  stroke-width: 1;
+  cursor: grab;
+}
+
+.ad-key.summary {
+  fill: #8f8f8f;
+}
+
+.ad-key.selected {
+  fill: #ff9a2e;
+}
+
+.ad-key:hover {
+  stroke: #fff;
+}
+
+.ad-curve {
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.ad-tangent {
+  stroke: #bbb;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.ad-tangent-handle {
+  fill: #1d1d1d;
+  stroke: #ff9a2e;
+  stroke-width: 1.5;
+  cursor: grab;
+}
+
+.ad-vlabel {
+  fill: #6f6f6f;
+  font: 10px 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+
+.ad-empty {
+  fill: var(--fd-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.ad-playhead {
+  stroke: #ff9a2e;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.ad-playhead-flag {
+  fill: #ff9a2e;
+  cursor: ew-resize;
+}
+
+.ad-playhead-label {
+  fill: #17131F;
+  font: 700 10px 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+
+.ad-keybar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  flex: none;
+  padding: 0 8px;
+  border-top: 1px solid var(--fd-border);
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.ad-keybar button {
+  flex: none;
+  padding: 4px 9px;
+  background: var(--fd-raised);
+  font-size: 12px;
+}
+
+.ad-keybar button:hover {
+  background: var(--fd-select);
+}
+
+.ad-keybar button[aria-pressed="true"] {
+  background: #5a5045;
+}
+
+.ad-keybar-hint {
+  color: var(--fd-muted);
+}
+
+.ad-keybar-count {
+  margin-right: 6px;
+  color: var(--fd-muted);
+  white-space: nowrap;
+}
+
+.ad-interp {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 6px;
+  border-radius: 6px;
+}
+
+/* ---------- Attributes ---------- */
+
+/* Animated values get an orange frame, as in Vecto: outline only when the
+   value is animated, outline and a faint fill when a key is on this frame. */
+.ad .fd-num.ks-animated {
+  border-color: #DE913F;
+}
+
+.ad .fd-num.ks-on {
+  border-color: #DE913F;
+  background: rgba(222, 145, 63, .16);
+}
+
+.ad-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 11px;
+}
+
+.ad-ks {
+  display: inline-block;
+  width: 18px;
+  height: 11px;
+  border: 1.5px solid #DE913F;
+  border-radius: 3px;
+}
+
+.ad-ks.on {
+  background: rgba(222, 145, 63, .35);
+}
+
+.ad-animtag {
+  margin-left: auto;
+  margin-right: 8px;
+  color: #ffd23f;
+  display: inline-flex;
+}
+
+.ad-animtag .fd-icon {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- Transport extras ---------- */
+
+.ad-prs {
+  display: inline-flex;
+  gap: 2px;
+  margin-right: 2px;
+  border-radius: 6px;
+}
+
+.ad-prs button {
+  width: 24px;
+  justify-content: center;
+  padding: 5px 0 !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--fd-muted) !important;
+}
+
+.ad-prs button[aria-pressed="true"] {
+  background: #5a5045 !important;
+  color: var(--fd-text) !important;
+}
+
+.ad-loop[aria-pressed="true"] {
+  background: #5a5045 !important;
+}
+
+/* ---------- Animation menu ---------- */
+
+.ad {
+  position: relative;
+}
+
+.ad-menu {
+  position: absolute;
+  z-index: 5;
+  min-width: 230px;
+  padding: 4px;
+  background: #2b2b2b;
+  border: 1px solid #4a4a4a;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+}
+
+.ad-menu-head {
+  padding: 4px 8px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--fd-muted);
+}
+
+.ad-menu button {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.ad-menu button:hover:not(:disabled) {
+  background: var(--fd-select);
+}
+
+.ad-menu button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .fd.ad {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+
+  .ad-editor {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .ad .fd-main {
+    height: 640px;
+  }
+}
+
+/* ---------- Space playback shortcuts ---------- */
+
+/* The cheat sheet shows while a lesson highlights it. */
+.ad-spacekeys {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: none;
+  padding: 8px 10px;
+  background: rgba(23, 19, 31, .92);
+  border-radius: 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.ad-spacekeys.hl {
+  display: block;
+  /* .fd .hl makes highlighted controls relative; this one stays pinned. */
+  position: absolute;
+  z-index: 2;
+}
+
+.ad-spacekey {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 3px 0;
+  color: var(--fd-muted);
+}
+
+.ad-spacekey span {
+  margin-left: 8px;
+}
+
+.ad-spacekey.used span {
+  color: var(--fd-text);
+}
+
+.ad-spacekey.used span::after {
+  content: ' ✓';
+  color: #2FBF71;
+  font-weight: 700;
+}
+
+.ad-spacekeys p {
+  margin: 6px 0 0;
+  max-width: 250px;
+  color: var(--fd-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ad-spacekeys i,
+.ad-keycaps i {
+  font-style: normal;
+  color: var(--fd-muted);
+}
+
+.ad-spacekeys kbd,
+.ad-keycaps kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #17131F;
+  background: #f7f5f2;
+  border: 0;
+  border-bottom: 3px solid #b9b3c0;
+  border-radius: 5px;
+  padding: 1px 7px;
+}
+
+.ad-spacekey.used kbd {
+  background: #FFE26A;
+  border-bottom-color: #c9a92c;
+}
+
+/* The shortcut just pressed, shown briefly at the foot of the canvas. */
+.ad-keycaps {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: rgba(23, 19, 31, .92);
+  border-radius: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+}
+
+.ad-keycaps.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ad-keycaps kbd {
+  font-size: 14px;
+  padding: 3px 9px;
+}
+
+.ad-keycaps span {
+  margin-left: 8px;
+  color: var(--fd-text);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-keycaps {
+    transition: none;
+  }
+}

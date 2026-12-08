@@ -24,7 +24,7 @@ Rules for the whole page:
 
 **Subline:** Draw, generate, paint, rig, simulate and animate in one document. Every shape, modifier, effect, clone and keyframe stays editable until you export.
 
-**Button:** Download the open beta · Windows · macOS · Linux · Free during the beta
+**Button:** Download the open beta · Windows · macOS · Linux · Free and open source
 
 **Demo:** keep the live modifier stack on the wordmark.
 
@@ -188,7 +188,7 @@ Removed from the old cards (not ready to claim): lens flares, cameras and 3D car
 
 **Heading:** Try the open beta.
 
-**Text:** Free while it's in beta, on Windows, macOS and Linux. Expect rough edges, and tell us what breaks.
+**Text:** Free and open source, on Windows, macOS and Linux. Expect rough edges, and tell us what breaks.
 
 **Button:** Download the open beta
 
@@ -206,7 +206,7 @@ Features · Download · FAQ · Devlog · Release notes · Send feedback · © 20
 
 - **What is Vecto?** A desktop app for vector design and motion graphics. Drawing, generators, effects, painting, rigging, physics and animation work in one document.
 - **Which platforms?** Windows, macOS and Linux.
-- **Is it free?** Yes, while it's in open beta. Pricing after the beta hasn't been decided, and neither has open source.
+- **Is it free?** Yes. Vecto is free and open source under the GPL-3.0.
 - **Which files?** Native `.vecto` and SVG; layered PSD import. Export to Lottie, PDF (including PDF/X-4), video, and PNG or EXR sequences.
 - **How stable is it?** It's a beta, so expect rough edges. Please report what breaks.
 

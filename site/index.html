@@ -18,7 +18,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <script src="./image-slot.js"></script>
-<meta name="ext-resource-dependency" content="assets/screenshots/S03-one-field-light.png" data-resource-id="s03light">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#FFFFFF;color:#17131F;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -55,6 +54,9 @@ input[type=range]{accent-color:#17131F}
 .show-arrow:focus-visible,.show-dot:focus-visible{outline:3px solid #17131F;outline-offset:6px;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.show-track{transition:none}}
 @media(max-width:760px){.show-media{aspect-ratio:4/5;min-height:0}.show-arrow{width:56px;height:56px}.show-arrow svg{width:56px;height:56px}.show-caption{transform:none}.show-dots{position:static;margin-top:12px}}
+.show-media{--pad:clamp(12px,3%,32px);background:radial-gradient(circle,rgba(23,19,31,.16) 2px,transparent 2.5px) 0 0/22px 22px,var(--show-bg,#FFE26A)}
+.show-media{display:flex;align-items:center;justify-content:center;padding:var(--pad);box-sizing:border-box}
+.show-kb,.show-media video{position:static!important;inset:auto!important;display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-width:0;min-height:0;object-fit:contain!important;border-radius:10px;box-shadow:0 0 0 3px #17131F}
 </style>
 </helmet>
 
@@ -107,7 +109,7 @@ input[type=range]{accent-color:#17131F}
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="windows" compact aria-hidden="true"></download-platform-icon>Windows</span>
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="macos" compact aria-hidden="true"></download-platform-icon>macOS</span>
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="linux" compact aria-hidden="true"></download-platform-icon>Linux</span>
-          <span style="padding:5px 4px">Free during the beta</span>
+          <span style="padding:5px 4px">Free and open source</span>
         </div>
       </div>
 
@@ -165,10 +167,6 @@ input[type=range]{accent-color:#17131F}
 </section>
 
 <section id="fields" ref="{{ fieldsRef }}" data-screen-label="Fields" style="position:relative;overflow:hidden;background:#A8F0CF">
-  <sc-if value="{{ hasS03 }}" hint-placeholder-val="{{ true }}">
-    <img src="{{ s03Src }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0.25;pointer-events:none">
-    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(168,240,207,0) 0%, rgba(168,240,207,0.15) 35%, #A8F0CF 100%)"></div>
-  </sc-if>
   <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsFields }}</div>
   <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(16px,3.5vw,48px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
     <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:flex-start">
@@ -271,8 +269,8 @@ input[type=range]{accent-color:#17131F}
       <div style="flex:1 1 380px;min-width:0;background:#FFFFFF;border:3px solid #17131F;border-radius:28px;padding:clamp(16px,2.5vw,28px);display:flex;flex-direction:column">
         <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:2.5px solid #17131F;border-radius:18px;background:#FFE26A">
           <span style="width:30px;height:30px;border-radius:999px;border:3px solid #17131F;background:#FFFFFF"></span>
-          <span style="font-weight:700;font-size:17px">neon-sign</span>
-          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px">one rounded stroke</span>
+          <span style="font-weight:700;font-size:17px">vecto-wordmark</span>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px">five letter shapes · city photo behind</span>
         </div>
         <div style="margin-left:28px;border-left:2.5px solid #17131F;padding:12px 0 0 22px;display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ branches }}" as="b" hint-placeholder-count="3">
@@ -288,14 +286,14 @@ input[type=range]{accent-color:#17131F}
         <div style="margin-left:28px;height:16px;border-left:2.5px solid #17131F"></div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px;border:2.5px solid #17131F;border-radius:18px;background:{{ compBg }};transition:background .4s">
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Composite</span>
-          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px">A + B + C → Halation → Film Grain</span>
+          <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px">A + B → C</span>
         </div>
       </div>
       <figure style="flex:1.4 1 440px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
         <div style="position:relative;flex:1;min-height:300px;border-radius:20px;overflow:hidden">
           <sc-for list="{{ fxShots }}" as="sh" hint-placeholder-count="4">
             <div style="position:absolute;inset:0;opacity:{{ sh.op }};transition:opacity .6s ease;pointer-events:{{ sh.pe }}">
-              <image-slot id="{{ sh.slot }}" shape="rect" placeholder="{{ sh.ph }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+              <img src="{{ sh.src }}" alt="{{ sh.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
             </div>
           </sc-for>
         </div>
@@ -374,9 +372,10 @@ input[type=range]{accent-color:#17131F}
       <div class="show-track" style="transform:{{ showTransform }}" role="region" aria-roledescription="carousel" aria-label="Vecto features">
         <sc-for list="{{ showSlides }}" as="m">
           <figure class="show-slide" aria-hidden="{{ m.hidden }}" aria-roledescription="slide" aria-label="{{ m.label }}">
-            <div class="show-media">
+            <div class="show-media" style="--show-bg:{{ m.bg }}">
               <sc-if value="{{ m.hasVideo }}">{{ m.media }}</sc-if>
-              <sc-if value="{{ m.noVideo }}"><image-slot id="{{ m.slot }}" shape="rect" placeholder="{{ m.ph }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></sc-if>
+              <sc-if value="{{ m.hasImage }}"><img src="{{ m.image }}" alt="{{ m.scene }}" loading="lazy" class="show-kb"></sc-if>
+              <sc-if value="{{ m.noMedia }}"><image-slot id="{{ m.slot }}" shape="rect" placeholder="{{ m.ph }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></sc-if>
             </div>
             <figcaption class="show-caption" style="background:{{ m.bg }}"><h3>{{ m.name }}</h3><p>{{ m.text }}</p></figcaption>
           </figure>
@@ -400,7 +399,7 @@ input[type=range]{accent-color:#17131F}
   <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsCta }}</div>
   <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(80px,11vw,160px) clamp(16px,3.5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.6vw,32px)">
     <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,10vw,156px);line-height:0.88;letter-spacing:-0.05em;margin:0">Try the open <span style="display:inline-block;background:#FFE26A;border:3px solid #17131F;border-radius:0.2em;padding:0 0.14em 0.06em;transform:rotate(3deg);box-shadow:0.06em 0.06em 0 #17131F;transition:transform .35s cubic-bezier(.34,1.8,.64,1)" style-hover="transform:rotate(-4deg) scale(1.06)">beta.</span></h2>
-    <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.5;font-weight:500;margin:0;max-width:34ch;text-wrap:pretty">Free while it's in beta, on Windows, macOS and Linux. Expect rough edges, and tell us what breaks.</p>
+    <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.5;font-weight:500;margin:0;max-width:34ch;text-wrap:pretty">Free and open source, on Windows, macOS and Linux. Expect rough edges, and tell us what breaks.</p>
     <a href="#download" style="display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 32px;background:#FFFFFF;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:19px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Download the open beta <download-platform-icon></download-platform-icon></a>
     <download-platform-select></download-platform-select>
   </div>
@@ -419,9 +418,11 @@ input[type=range]{accent-color:#17131F}
         <a href="./about.html" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFC3A0;color:#17131F;transform:rotate(-3deg)">About</a>
         <a href="#changelog" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFB8D9;color:#17131F;transform:rotate(3deg)">Changelog</a>
         <a href="#feedback" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFC3A0;color:#17131F;transform:rotate(3deg)">Send feedback</a>
+      <a href="https://github.com/aydinyanik/vecto" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFFFFF;color:#17131F;transform:rotate(-3deg)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+      <a href="https://discord.gg/h2N8R77TS" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#5865F2;color:#FFFFFF;transform:rotate(-3deg)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>Discord</a>
       </nav>
     </div>
-    <div style="padding-top:22px;border-top:2px solid #2E2838;font-family:'JetBrains Mono',monospace;font-size:12px">© 2026 Vecto</div>
+    <div style="padding-top:22px;border-top:2px solid #2E2838;font-family:'JetBrains Mono',monospace;font-size:12px">© 2026 Vecto · Free and open source under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" style="color:inherit">GPL-3.0</a></div>
   </div>
 </footer>
 <template id="__bundler_thumbnail" data-bg-color="#FFE26A"><svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#FFE26A"/><path transform="translate(415 300) scale(4)" fill="#FF4A1C" stroke="#17131F" stroke-width="2.5" d="M 12 0 C 9.227 0 6.652 1.436 5.195 3.794 C 3.737 6.153 3.604 9.098 4.844 11.578 L 36.844 75.578 C 38.199 78.289 40.969 80.001 44 80.001 C 47.031 80.001 49.801 78.289 51.156 75.578 L 83.156 11.578 C 84.396 9.098 84.263 6.153 82.805 3.794 C 81.348 1.436 78.773 0 76 0 L 12 0 Z"/></svg></template></x-dc>
@@ -467,21 +468,19 @@ const LAYOUTS = {
 const TONES = { hero: '#FFD43B', fields: '#8FE9BF', inst: '#BBA7FF', branch: '#FF9DC8', nodes: '#97CBFF', more: '#FFAD80', cta: '#FF6A3D' };
 // Placeholder slides: add `video: '<asset name>'` and `videoLabel` once a recording exists.
 const SHOWCASE = [
-  { key: 'paint', bg: '#FFFFFF', name: 'Paint', scene: 'Paint Brush and Color Mixer on a Paint Layer', text: 'Textured brushes, wet mixing and smudging beside editable vector artwork.' },
-  { key: 'rig', bg: '#FFE26A', name: 'Rig', scene: 'Character with bones, IK and mesh binding', text: 'Pose characters with FK and IK, bind artwork to meshes and export them to game engines.' },
-  { key: 'track', bg: '#B4DCFF', name: 'Track', scene: 'Footage with a surface track and pinned artwork', text: 'Track points, surfaces and cameras, then attach artwork to the footage.' },
+  { key: 'rig', image: 'assets/screenshots/rig.jpg', bg: '#FFE26A', name: 'Rig', scene: 'Character with bones, IK and mesh binding', text: 'Pose characters with FK and IK, bind artwork to meshes and export them to game engines.' },
+  { key: 'track', image: 'assets/screenshots/tracker.jpg', bg: '#B4DCFF', name: 'Track', scene: 'Footage with a surface track and pinned artwork', text: 'Track points, surfaces and cameras, then attach artwork to the footage.' },
   { key: 'simulate', bg: '#A8F0CF', name: 'Simulate', video: 'card-simulate', videoLabel: 'Liquid simulation reacting to artwork, rendered in Vecto', scene: 'Liquid simulation', text: 'Rigid bodies, liquids, ropes and grains that you can bake to ordinary keys.' },
-  { key: 'generate', bg: '#FFB8D9', name: 'Generate', scene: 'Cloners, Fields and live modifiers', text: 'Cloners, packing and growth generators that stay editable down to the source.' },
-  { key: 'particles', bg: '#CDBDFF', name: '3D Particles', scene: 'GPU particles with depth of field and motion blur', text: 'Millions of GPU particles inside 3D Layers, with streaks, trails and camera blur.' },
-  { key: 'materials', bg: '#FFE26A', name: 'Materials', scene: 'Node-based material on a 3D object', text: 'Build surfaces with image textures, procedural noise and displacement in node graphs.' },
-  { key: 'animate', bg: '#B4DCFF', name: 'Animate', scene: 'Timeline, F-curves and Storyboard', text: 'Keys, curves, clips, shape tweens and storyboards in one timeline.' },
+  { key: 'generate', image: 'assets/screenshots/packing.jpg', bg: '#FFB8D9', name: 'Generate', scene: 'Cloners, Fields and live modifiers', text: 'Cloners, packing and growth generators that stay editable down to the source.' },
+  { key: 'particles', image: 'assets/screenshots/particles.jpg', bg: '#CDBDFF', name: '3D Particles', scene: 'GPU particles with depth of field and motion blur', text: 'Millions of GPU particles inside 3D Layers, with streaks, trails and camera blur.' },
+  { key: 'animate', image: 'assets/screenshots/animation.jpg', bg: '#B4DCFF', name: 'Animate', scene: 'Timeline, F-curves and Storyboard', text: 'Keys, curves, clips, shape tweens and storyboards in one timeline.' },
 ];
 const BRANCHES = [
-  { id: 'A', name: 'Tube', chain: 'original stroke', note: 'pale core color', tag: '#FFFFFF', on: '#FFF6C9' },
-  { id: 'B', name: 'Halo', chain: 'Gaussian Blur → Exponential Glow', note: 'effect only · behind the tube', tag: '#FF9BC8', on: '#FFE3F0' },
-  { id: 'C', name: 'Haze', chain: 'Light Rays', note: 'mask: fade to bottom', tag: '#97CBFF', on: '#E2F1FF' }
+  { id: 'A', name: 'Glow', chain: 'Exponential Glow → Noise Deform', note: 'input: parent · blue glow, warped edges', tag: '#97CBFF', on: '#E2F1FF' },
+  { id: 'B', name: 'Rain glass', chain: 'Rain Drops → Surface Map', note: 'input: original letters · refracts the city behind', tag: '#A8F0CF', on: '#E3FAEF' },
+  { id: 'C', name: 'Bloom', chain: 'Bloom', note: 'input: previous result · lifts the highlights', tag: '#FF9BC8', on: '#FFE3F0' }
 ];
-const STAGES = [['S07a', 'Tube', 'tube'], ['S07b', '+ Halo', 'halo'], ['S07c', '+ Haze', 'haze'], ['S07d', '+ Finish', 'finish']];
+const STAGES = [['S07a', 'Letters', 'letters', './assets/screenshots/fx-branching-1.jpg', 'The VECTO letters as plain black shapes over a blurred night city'], ['S07b', '+ Glow', 'glow', './assets/screenshots/fx-branching-2.jpg', 'The letters with a blue glow and noisy, warped edges'], ['S07c', '+ Rain', 'rain', './assets/screenshots/fx-branching-3.jpg', 'The letters turned into rain-covered glass that refracts the city behind them'], ['S07d', '+ Bloom', 'bloom', './assets/screenshots/fx-branching-4.jpg', 'The finished look with bloom on the highlights']];
 
 const LETTER_CACHE = {}, PNG_CACHE = {};
 async function rasterizeLetters() {
@@ -621,7 +620,7 @@ class Component extends DCLogic {
       e('circle', { cx: 60, cy: 60, r: 57, fill: '#C4F000', stroke: '#17131F', strokeWidth: 3 }),
       e('defs', null, e('path', { id: 'vb-circ', d: 'M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0' })),
       e('text', { fontFamily: 'JetBrains Mono, monospace', fontSize: 11.5, fontWeight: 700, letterSpacing: 2.2, fill: '#17131F' },
-        e('textPath', { href: '#vb-circ' }, 'OPEN BETA · FREE · OPEN BETA · FREE · ')),
+        e('textPath', { href: '#vb-circ' }, 'OPEN SOURCE · FREE · BETA · ')),
       e('path', { d: 'M44 46H52L60 66L68 46H76L65 72Q64 75 61 75H59Q56 75 55 72Z', fill: '#17131F' }));
     return this._st;
   }
@@ -661,7 +660,7 @@ class Component extends DCLogic {
       themeKey, themeLabel,
       heroRef: this.refFor('hero'), fieldsRef: this.refFor('fields'), nodesRef: this.refFor('nodes'), branchRef: this.refFor('branch'),
       blobsHero: this.blobs('hero', 'hero'), blobsFields: this.blobs('fields', 'a'), blobsInst: this.blobs('inst', 'b'), blobsBranch: this.blobs('branch', 'a'),
-      blobsNodes: this.blobs('nodes', 'b'), blobsCta: this.blobs('cta', 'hero'), procedural: this.proceduralEl(), s03Src: (window.__resources && window.__resources.s03light) || 'assets/screenshots/S03-one-field-light.png', hasS03: !dark,
+      blobsNodes: this.blobs('nodes', 'b'), blobsCta: this.blobs('cta', 'hero'), procedural: this.proceduralEl(),
       wide: !narrow, narrow, showMenu: narrow && s.menu, menuOpen: s.menu ? 'true' : 'false', menuLabel: s.menu ? 'Close' : 'Menu',
       toggleMenu: () => this.setState(x => ({ menu: !x.menu })), closeMenu: () => this.setState({ menu: false }),
       sourceD: WORD.join(''), liveD: toD(live),
@@ -685,10 +684,10 @@ class Component extends DCLogic {
       onGridLeave: () => this.setState({ ptrActive: false }),
       masterColor: SWATCHES[s.master][0],
       swatches: SWATCHES.map(([color, label], i) => ({ color, label: 'Master fill ' + label, on: s.master === i ? 'true' : 'false', ring: s.master === i ? '0 0 0 3px #FFE26A, 0 0 0 5.5px #17131F' : 'none', pick: () => this.setState({ master: i }) })),
-      branches: BRANCHES.map((b, i) => { const lit = s.stage >= i; return { ...b, bg: lit ? b.on : '#FFFFFF', op: lit ? 1 : 0.4, tf: s.stage === i ? 'translateX(6px) rotate(-0.6deg)' : 'none' }; }),
+      branches: BRANCHES.map((b, i) => { const lit = s.stage > i; return { ...b, bg: lit ? b.on : '#FFFFFF', op: lit ? 1 : 0.4, tf: s.stage === i + 1 ? 'translateX(6px) rotate(-0.6deg)' : 'none' }; }),
       compBg: s.stage === 3 ? '#C4F000' : '#FFFFFF',
-      fxShots: STAGES.map(([id, label, k], i) => ({
-        slot: id.toLowerCase() + '-' + themeKey, ph: `${id} · neon sign · ${label.replace('+ ', '+ ').toLowerCase()} · ${themeLabel}`, label,
+      fxShots: STAGES.map(([id, label, k, src, alt], i) => ({
+        src, alt, label,
         op: s.stage === i ? 1 : 0, pe: s.stage === i ? 'auto' : 'none', on: s.stage === i ? 'true' : 'false', btnBg: s.stage === i ? '#FFE26A' : '#FFFFFF', pick: pickStage(i)
       })),
       graphOn: s.graphOn ? 'true' : 'false', toggleGraph: () => this.setState(x => ({ graphOn: !x.graphOn })),
@@ -700,7 +699,7 @@ class Component extends DCLogic {
       showPrevious: () => this.setState({ showIndex: (s.showIndex + SHOWCASE.length - 1) % SHOWCASE.length }),
       showNext: () => this.setState({ showIndex: (s.showIndex + 1) % SHOWCASE.length }),
       showDots: SHOWCASE.map((m, i) => ({ label: `Show ${m.name}`, current: i === s.showIndex ? 'true' : 'false', pick: () => this.setState({ showIndex: i }) })),
-      showSlides: SHOWCASE.map((m, i) => ({ ...m, hidden: i === s.showIndex ? 'false' : 'true', label: `${i + 1} of ${SHOWCASE.length}: ${m.name}`, hasVideo: !!m.video, noVideo: !m.video, media: m.video ? this.videoEl(m.video, m.videoLabel) : null, slot: 'show-' + m.key + '-' + themeKey, ph: `${m.name} · ${m.scene} · ${themeLabel}` })),
+      showSlides: SHOWCASE.map((m, i) => ({ ...m, hidden: i === s.showIndex ? 'false' : 'true', label: `${i + 1} of ${SHOWCASE.length}: ${m.name}`, hasVideo: !!m.video, noVideo: !m.video, hasImage: !m.video && !!m.image, noMedia: !m.video && !m.image, media: m.video ? this.videoEl(m.video, m.videoLabel) : null, slot: 'show-' + m.key + '-' + themeKey, ph: `${m.name} · ${m.scene} · ${themeLabel}` })),
 
     };
   }

@@ -1,0 +1,92 @@
+{
+  "01.mp3": {
+    "title": "FX in Vecto",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "1f165951e8f89b69"
+  },
+  "02.mp3": {
+    "title": "Add a Drop Shadow",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "d44b412376b6fc8c"
+  },
+  "03.mp3": {
+    "title": "Add a Stroke",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5de2ece0a85d47a4"
+  },
+  "04.mp3": {
+    "title": "Order of operations",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "081658eabefb92bc"
+  },
+  "05.mp3": {
+    "title": "Compositing",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "128455c3d5aca050"
+  },
+  "06.mp3": {
+    "title": "Add a Gaussian Blur",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "996c27f2fc7295fd"
+  },
+  "07.mp3": {
+    "title": "Branch with an FX Group",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "953f45c30e814424"
+  },
+  "08.mp3": {
+    "title": "Input and Composition",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "eddc47d0123314fe"
+  },
+  "09.mp3": {
+    "title": "Add a Transform",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "cb12f544281c7f8a"
+  },
+  "10.mp3": {
+    "title": "Repeat a group",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "dd03b504ce941792"
+  },
+  "11.mp3": {
+    "title": "An Index Field per pass",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "566c2d8eeae6efbb"
+  },
+  "12.mp3": {
+    "title": "Add Hue / Saturation / Luminance",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "413e12f2c95ccfb9"
+  },
+  "13.mp3": {
+    "title": "A new hue for every pass",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "60a5dcd911f92898"
+  },
+  "14.mp3": {
+    "title": "Blur after the loop",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "c374dac0f52df6e7"
+  },
+  "15.mp3": {
+    "title": "FX Reference",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "cce868dce65c0001"
+  }
+}

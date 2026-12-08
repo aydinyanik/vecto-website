@@ -1,0 +1,74 @@
+{
+  "01.mp3": {
+    "title": "Constraints in Vecto",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "225f48b57420c032"
+  },
+  "02.mp3": {
+    "title": "Add an Aim tag",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "1bf8e87dac38dd79"
+  },
+  "03.mp3": {
+    "title": "Pick a target",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "786cff4c8cb03298"
+  },
+  "04.mp3": {
+    "title": "Choose the axis",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "24951113cd6446c7"
+  },
+  "05.mp3": {
+    "title": "Follow with Transform",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "d00bfa8c70818518"
+  },
+  "06.mp3": {
+    "title": "Offsets",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "8b7f96dcb53db304"
+  },
+  "07.mp3": {
+    "title": "Channels and Strength",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "5e0a5798ae1555ea"
+  },
+  "08.mp3": {
+    "title": "Two targets",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "ee48f79827033f5e"
+  },
+  "09.mp3": {
+    "title": "How tags stack",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "80fe704a2508e289"
+  },
+  "10.mp3": {
+    "title": "Spring and Delay",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "bbb2788b3ba662f6"
+  },
+  "11.mp3": {
+    "title": "IK Chain",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "ac4036aa75ae254f"
+  },
+  "12.mp3": {
+    "title": "Bake Transforms",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "hash": "aff545d8012cdbbf"
+  }
+}
