@@ -1,0 +1,35 @@
+# Vecto
+
+> Vecto is a free, open-source (GPL-3.0) vector design and motion app for Windows and Linux. You can draw, generate, paint, rig, simulate and animate in one document, and every shape, modifier, effect, clone and keyframe stays editable until you export. Nothing is ever baked.
+
+Status: Vecto is in closed beta and is not available to download yet. There is no macOS build, because the renderer has not been ported to Metal.
+
+## Pages
+
+- [Home](https://aydinyanik.github.io/vecto-website/): Overview of Vecto's features, with live demos of modifiers, effects, Fields, generators, constraints, typography and animation
+- [About](https://aydinyanik.github.io/vecto-website/about.html): Why Vecto is being made: affordable creative software, fewer repetitive steps and an interface built around the work
+- [FAQ](https://aydinyanik.github.io/vecto-website/faq.html): Installation, pricing, workflows, import and export, troubleshooting and privacy
+
+## Tutorials
+
+- [All tutorials](https://aydinyanik.github.io/vecto-website/tutorials.html): Narrated, interactive lessons
+- [Interface](https://aydinyanik.github.io/vecto-website/tutorial-interface.html): Tool rail, Object Manager, Attributes, Animation Mode, docking and the right panel
+- [Basics](https://aydinyanik.github.io/vecto-website/tutorial-basics.html): Draw, select, move, resize, sticky keys, the hierarchy, color and navigation
+- [Drawing tools](https://aydinyanik.github.io/vecto-website/tutorial-drawing.html): Shapes, Pen, Pencil, Node, Corner, Stroke Width, Shape Builder, Blob Brush, Knife, Twirl and Blend
+- [Modifiers](https://aydinyanik.github.io/vecto-website/tutorial-modifiers.html): Wave, bend, twist and taper, stacking and ordering modifiers, limiting them with a Field
+- [Generators](https://aydinyanik.github.io/vecto-website/tutorial-generators.html): Live Boolean, Repeat, the Cloner and Effectors
+- [Fields](https://aydinyanik.github.io/vecto-website/tutorial-fields.html): Driving properties per object and per point with Fields
+- [Effects and compositing](https://aydinyanik.github.io/vecto-website/tutorial-effects.html): FX order, Compositing, FX Groups, Repeat with Index Fields and FX Reference
+- [Typography](https://aydinyanik.github.io/vecto-website/tutorial-typography.html): Point and area text, fonts and spacing, text on a curve and the Text Effector
+- [Constraints](https://aydinyanik.github.io/vecto-website/tutorial-constraints.html): Aim, Transform and Parent tags, Spring and Delay, IK Chains and Bake Transforms
+- [Animation](https://aydinyanik.github.io/vecto-website/tutorial-animation.html): Keys, Auto Key, the Dope Sheet, F-curves and easing
+
+## Community
+
+- [Source code](https://github.com/aydinyanik/vecto): The Vecto repository on GitHub
+- [Report a bug](https://github.com/aydinyanik/vecto/issues): GitHub issues
+- [Discord](https://discord.gg/h2N8R77TS): Community chat
+
+## Optional
+
+- [License (GPL-3.0)](https://www.gnu.org/licenses/gpl-3.0.html)
