@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Link previews (Discord, X, Reddit, forums...). Kept static: crawlers don't run scripts. Image URLs must be absolute. -->
-<meta name="description" content="Free, open-source Design + Motion app for Windows and Linux. Draw, paint, rig, simulate and animate in one document, with everything editable until you export. In closed beta.">
+<meta name="description" content="Free, open-source Design + Motion app for Windows and Linux. Draw, paint, rig, simulate and animate in one document, with everything editable until you export. Public beta out now for Windows.">
 <meta name="theme-color" content="#2E4BFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vecto">
 <meta property="og:url" content="https://aydinyanik.github.io/vecto-website/">
 <meta property="og:title" content="Vecto: Fully Procedural">
-<meta property="og:description" content="Free, open-source Design + Motion app for Windows and Linux. Draw, paint, rig, simulate and animate in one document, with everything editable until you export. In closed beta.">
+<meta property="og:description" content="Free, open-source Design + Motion app for Windows and Linux. Draw, paint, rig, simulate and animate in one document, with everything editable until you export. Public beta out now for Windows.">
 <meta property="og:image" content="https://aydinyanik.github.io/vecto-website/assets/social-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -94,7 +94,7 @@ input[type=range]{accent-color:#17131F}
       </nav>
     </sc-if>
     <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-      <a href="#download" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;background:#FF4A1C;color:#17131F;border:2.5px solid #17131F;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-2px,-2px) rotate(-2deg)" style-active="transform:translate(2px,2px);box-shadow:0 0 0 #17131F">Download</a>
+      <a href="https://github.com/aydinyanik/vecto/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;background:#FF4A1C;color:#17131F;border:2.5px solid #17131F;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-2px,-2px) rotate(-2deg)" style-active="transform:translate(2px,2px);box-shadow:0 0 0 #17131F">Download</a>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
         <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="mobile-menu" style="height:44px;padding:0 16px;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#17131F;cursor:pointer">{{ menuLabel }}</button>
       </sc-if>
@@ -116,15 +116,15 @@ input[type=range]{accent-color:#17131F}
   {{ heroVideo }}
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-copy">
-    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;color:#17131F;border:2.5px solid #17131F;border-radius:999px;padding:6px 14px;margin-bottom:24px;transform:rotate(-2deg)">design + motion · Closed beta</span>
+    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;color:#17131F;border:2.5px solid #17131F;border-radius:999px;padding:6px 14px;margin-bottom:24px;transform:rotate(-2deg)">design + motion · Public beta</span>
     <h1 aria-label="Fully Procedural" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(48px,7.4vw,112px);line-height:0.95;letter-spacing:-0.04em;margin:0 0 clamp(18px,2vw,28px)"><span aria-hidden="true">Fully </span><span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.01em;white-space:nowrap">{{ procedural }}</span></h1>
     <div style="display:flex;flex-direction:column;gap:22px">
         <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.45;font-weight:500;max-width:520px;margin:0;text-wrap:pretty">Draw, generate, paint, rig, simulate and animate in one document. Every shape, modifier, effect, clone and keyframe stays editable until you export.</p>
-        <a href="#download" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;background:#FF4A1C;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Closed beta · Not downloadable yet</a>
+        <a href="https://github.com/aydinyanik/vecto/releases" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;background:#FF4A1C;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Download the public beta</a>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500">
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="windows" compact aria-hidden="true"></download-platform-icon>Windows</span>
           <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="macos" compact aria-hidden="true"></download-platform-icon>macOS (not yet)</span>
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="linux" compact aria-hidden="true"></download-platform-icon>Linux</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="linux" compact aria-hidden="true"></download-platform-icon>Linux (not yet)</span>
           <span style="padding:5px 4px">Free and open source</span>
         </div>
     </div>
@@ -423,14 +423,6 @@ input[type=range]{accent-color:#17131F}
   </div>
 </section>
 
-<section id="download" data-screen-label="Closed beta" style="position:relative;overflow:hidden;background:#FF4A1C">
-  <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsCta }}</div>
-  <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(80px,11vw,160px) clamp(16px,3.5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.6vw,32px)">
-    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,10vw,156px);line-height:0.88;letter-spacing:-0.05em;margin:0">In closed <span style="display:inline-block;background:#FFE26A;border:3px solid #17131F;border-radius:0.2em;padding:0 0.14em 0.06em;transform:rotate(3deg);box-shadow:0.06em 0.06em 0 #17131F;transition:transform .35s cubic-bezier(.34,1.8,.64,1)" style-hover="transform:rotate(-4deg) scale(1.06)">beta.</span></h2>
-    <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.5;font-weight:500;margin:0;max-width:34ch;text-wrap:pretty">Vecto is in closed beta and can’t be downloaded yet. It will be free and open source for Windows and Linux. A macOS build isn’t ready yet: I don’t have a Mac, and I can’t port Vecto’s renderer to Metal without Apple’s support. Found a problem in the beta? <a href="https://github.com/aydinyanik/vecto/issues" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Report a bug</a>.</p>
-    <a href="https://discord.gg/h2N8R77TS" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 32px;background:#FFFFFF;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:19px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Join the Discord for updates</a>
-  </div>
-</section>
 </main>
 
 <footer style="background:#17131F;color:#F4F0FA">
@@ -439,7 +431,7 @@ input[type=range]{accent-color:#17131F}
       <svg viewBox="-2 -2 426 84" style="width:min(100%,260px);height:auto;display:block" aria-label="Vecto" role="img"><polygon points="8,8 72,8 40,72" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#FFFFFF"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#FFFFFF"></path><circle cx="382" cy="40" r="40" fill="#FFFFFF"></circle></svg>
       <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:8px">
         <a href="#features" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#A8F0CF;color:#17131F;transform:rotate(-3deg)">Features</a>
-        <a href="#download" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFE26A;color:#17131F;transform:rotate(3deg)">Download</a>
+        <a href="https://github.com/aydinyanik/vecto/releases" target="_blank" rel="noopener" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFE26A;color:#17131F;transform:rotate(3deg)">Download</a>
         <a href="./tutorials.html" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#A8F0CF;color:#17131F;transform:rotate(-3deg)">Tutorials</a>
         <a href="./faq.html" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#CDBDFF;color:#17131F;transform:rotate(-3deg)">FAQ</a>
         <a href="./about.html" style="color:#F4F0FA;text-decoration:none;font-weight:600;padding:8px 14px;border:2px solid #4D4559;border-radius:999px;transition:background .2s, color .2s, transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="background:#FFC3A0;color:#17131F;transform:rotate(-3deg)">About</a>
@@ -741,7 +733,7 @@ class Component extends DCLogic {
       themeKey, themeLabel,
       modifiersRef: this.refFor('modifiers'), heroVideo: this.heroVideoEl(), fieldsRef: this.refFor('fields'), nodesRef: this.refFor('nodes'), branchRef: this.refFor('branch'),
       blobsHero: this.blobs('hero', 'hero'), blobsFields: this.blobs('fields', 'a'), blobsInst: this.blobs('inst', 'b'), blobsBranch: this.blobs('branch', 'a'),
-      blobsNodes: this.blobs('nodes', 'b'), blobsCta: this.blobs('cta', 'hero'), procedural: this.proceduralEl(),
+      blobsNodes: this.blobs('nodes', 'b'), procedural: this.proceduralEl(),
       wide: !narrow, narrow, showMenu: narrow && s.menu, menuOpen: s.menu ? 'true' : 'false', menuLabel: s.menu ? 'Close' : 'Menu',
       toggleMenu: () => this.setState(x => ({ menu: !x.menu })), closeMenu: () => this.setState({ menu: false }),
       sourceD: WORD.join(''), liveD,

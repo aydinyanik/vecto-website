@@ -2,7 +2,7 @@
 
 > Vecto is a free, open-source (GPL-3.0) Design + Motion app for Windows and Linux. You can draw, generate, paint, rig, simulate and animate in one document, and every shape, modifier, effect, clone and keyframe stays editable until you export. Fully procedural.
 
-Status: Vecto is in closed beta and is not available to download yet. There is no macOS build, because the renderer has not been ported to Metal.
+Status: Vecto is in public beta. The current build is for 64-bit Windows 10 and 11 and can be downloaded from https://github.com/aydinyanik/vecto/releases. There is no Linux download yet. There is no macOS build, because the renderer has not been ported to Metal.
 
 ## Pages
 
@@ -23,6 +23,10 @@ Status: Vecto is in closed beta and is not available to download yet. There is n
 - [Typography](https://aydinyanik.github.io/vecto-website/tutorial-typography.html): Point and area text, fonts and spacing, text on a curve and the Text Effector
 - [Constraints](https://aydinyanik.github.io/vecto-website/tutorial-constraints.html): Aim, Transform and Parent tags, Spring and Delay, IK Chains and Bake Transforms
 - [Animation](https://aydinyanik.github.io/vecto-website/tutorial-animation.html): Keys, Auto Key, the Dope Sheet, F-curves and easing
+
+## Download
+
+- [Releases](https://github.com/aydinyanik/vecto/releases): Vecto builds, release notes and install steps
 
 ## Community
 
