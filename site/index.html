@@ -57,6 +57,11 @@ input[type=range]{accent-color:#17131F}
 .show-media{--pad:clamp(12px,3%,32px);background:radial-gradient(circle,rgba(23,19,31,.16) 2px,transparent 2.5px) 0 0/22px 22px,var(--show-bg,#FFE26A)}
 .show-media{display:flex;align-items:center;justify-content:center;padding:var(--pad);box-sizing:border-box}
 .show-kb,.show-media video{position:static!important;inset:auto!important;display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-width:0;min-height:0;object-fit:contain!important;border-radius:10px;box-shadow:0 0 0 3px #17131F}
+.hero{position:relative;overflow:hidden;background:#17131F;color:#FFFFFF;display:flex;align-items:center;min-height:56.25vw}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%;display:block;pointer-events:none;user-select:none}
+.hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(23,19,31,.94) 0%,rgba(23,19,31,.86) 32%,rgba(23,19,31,.62) 52%,rgba(23,19,31,0) 76%)}
+.hero-copy{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,3.5vw,48px)}
+@media(max-width:860px){.hero{align-items:flex-end;min-height:calc(100svh - 72px)}.hero-video{object-position:22% 50%}.hero-scrim{background:linear-gradient(0deg,rgba(23,19,31,.94) 0%,rgba(23,19,31,.84) 55%,rgba(23,19,31,.25) 100%)}}
 </style>
 </helmet>
 
@@ -93,22 +98,33 @@ input[type=range]{accent-color:#17131F}
 
 <main id="top">
 
-<section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;overflow:hidden;background:#FFE26A">
-  <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsHero }}</div>
-  <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(40px,7vw,96px) clamp(16px,3.5vw,48px) clamp(48px,7vw,96px)">
-    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;padding:6px 14px;margin-bottom:24px;transform:rotate(-2deg)">Vector design + motion · Closed beta</span>
-    <h1 aria-label="Fully Procedural" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(48px,7.4vw,112px);line-height:0.95;letter-spacing:-0.04em;margin:0 0 clamp(28px,4vw,48px)"><span aria-hidden="true">Fully </span><span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.01em;white-space:nowrap">{{ procedural }}</span></h1>
-
-    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:flex-start">
-      <div style="flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;gap:24px">
-        <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.45;font-weight:500;margin:0;text-wrap:pretty">Draw, generate, paint, rig, simulate and animate in one document. Every shape, modifier, effect, clone and keyframe stays editable until you export.</p>
+<section class="hero" data-screen-label="Hero">
+  {{ heroVideo }}
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;color:#17131F;border:2.5px solid #17131F;border-radius:999px;padding:6px 14px;margin-bottom:24px;transform:rotate(-2deg)">Vector design + motion · Closed beta</span>
+    <h1 aria-label="Fully Procedural" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(48px,7.4vw,112px);line-height:0.95;letter-spacing:-0.04em;margin:0 0 clamp(18px,2vw,28px)"><span aria-hidden="true">Fully </span><span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.01em;white-space:nowrap">{{ procedural }}</span></h1>
+    <div style="display:flex;flex-direction:column;gap:22px">
+        <p style="font-size:clamp(19px,1.6vw,22px);line-height:1.45;font-weight:500;max-width:520px;margin:0;text-wrap:pretty">Draw, generate, paint, rig, simulate and animate in one document. Every shape, modifier, effect, clone and keyframe stays editable until you export.</p>
         <a href="#download" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;background:#FF4A1C;color:#17131F;border:3px solid #17131F;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-3px,-3px) rotate(-2deg)" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #17131F">Closed beta · Not downloadable yet</a>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500">
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="windows" compact aria-hidden="true"></download-platform-icon>Windows</span>
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="macos" compact aria-hidden="true"></download-platform-icon>macOS (not yet)</span>
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF"><download-platform-icon platform="linux" compact aria-hidden="true"></download-platform-icon>Linux</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="windows" compact aria-hidden="true"></download-platform-icon>Windows</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="macos" compact aria-hidden="true"></download-platform-icon>macOS (not yet)</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid #17131F;border-radius:999px;background:#FFFFFF;color:#17131F"><download-platform-icon platform="linux" compact aria-hidden="true"></download-platform-icon>Linux</span>
           <span style="padding:5px 4px">Free and open source</span>
         </div>
+    </div>
+  </div>
+</section>
+
+<section id="modifiers" ref="{{ modifiersRef }}" data-screen-label="Modifiers" style="position:relative;overflow:hidden;background:#FFE26A">
+  <div aria-hidden="true" data-vb-layer="1" style="position:absolute;inset:0;pointer-events:none;contain:strict">{{ blobsHero }}</div>
+  <div style="position:relative;max-width:1360px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(16px,3.5vw,48px)">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:center">
+      <div style="flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;gap:20px">
+        <span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;padding:5px 13px;transform:rotate(-2deg)">Modifiers</span>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(42px,5vw,74px);line-height:0.92;letter-spacing:-0.04em;margin:0;text-wrap:balance">Bend it. Keep the original.</h2>
+        <p style="font-size:18px;line-height:1.55;margin:0;text-wrap:pretty">Modifiers reshape artwork without changing its source. Try it here: switch them on and off, reorder them and drag the sliders. The dashed outline is the original path, and it never moves.</p>
       </div>
 
       <div style="flex:3 1 560px;min-width:0;position:relative">
@@ -539,7 +555,7 @@ class Component extends DCLogic {
       if (acc < 1 / 30 || now < this.scrollUntil) { if (now < this.scrollUntil) acc = 0; this.raf = requestAnimationFrame(loop); return; }
       const dt = acc; acc = 0;
       const auto = this.props.autoplayDemos ?? true;
-      if (auto && !this.reduced && !document.hidden && (this.vis.hero || this.vis.fields || this.vis.nodes)) {
+      if (auto && !this.reduced && !document.hidden && (this.vis.modifiers || this.vis.fields || this.vis.nodes)) {
         // Advance time outside React state and patch only the animated nodes; a setState here re-rendered the whole page every frame.
         this.anim.t += dt;
         this.paint();
@@ -585,6 +601,18 @@ class Component extends DCLogic {
     }, e('source', { src: base + '-av1.mp4', type: 'video/mp4; codecs="av01.0.04M.08"' }),
        e('source', { src: base + '-h264.mp4', type: 'video/mp4; codecs="avc1.64001F"' })));
   }
+  // Hero background: decorative, no controls, not focusable or clickable. Small screens get the 720p file.
+  heroVideoEl() {
+    if (this._heroVideo) return this._heroVideo;
+    const e = React.createElement, base = 'assets/video/landing';
+    const hd = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1400;
+    return (this._heroVideo = e('video', {
+      ref: this.bindVideo, className: 'hero-video', muted: true, loop: true, playsInline: true, preload: 'none',
+      disablePictureInPicture: true, disableRemotePlayback: true, tabIndex: -1, 'aria-hidden': true, poster: base + '-poster.webp'
+    }, hd ? e('source', { key: 'hd', src: base + '-av1.mp4', type: 'video/mp4; codecs="av01.0.08M.08"' }) : null,
+       e('source', { key: 'sd', src: base + '-720-av1.mp4', type: 'video/mp4; codecs="av01.0.05M.08"' }),
+       e('source', { key: 'h264', src: base + '-720-h264.mp4', type: 'video/mp4; codecs="avc1.640028"' })));
+  }
   bindVideo = el => {
     if (!el) return;
     el.muted = true; // React does not reflect the muted attribute, and autoplay requires it.
@@ -600,7 +628,7 @@ class Component extends DCLogic {
     if (this._pr && this._prm === motion) return this._pr;
     this._prm = motion;
     this._pr = 'Procedural'.split('').map((ch, i) => React.createElement('span', { key: i, style: {
-      display: 'inline-block', transformOrigin: '50% 80%', color: i % 2 ? '#17131F' : '#17131F',
+      display: 'inline-block', transformOrigin: '50% 80%', color: 'inherit',
       animation: motion ? `vb-ripple 1.8s ease-in-out ${(i * 0.09).toFixed(2)}s infinite` : 'none'
     } }, ch));
     return this._pr;
@@ -656,8 +684,8 @@ class Component extends DCLogic {
     const s = this.state, c = this.cur(), q = (root, k) => root && root.querySelector('[data-a="' + k + '"]');
     const set = (el, a, v) => { if (el && el.getAttribute(a) !== v) el.setAttribute(a, v); };
     const txt = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
-    if (this.vis.hero && this.refs.hero) {
-      const h = this.refs.hero, hv = this.heroVals(s, c);
+    if (this.vis.modifiers && this.refs.modifiers) {
+      const h = this.refs.modifiers, hv = this.heroVals(s, c);
       set(q(h, 'band'), 'x', (hv.fc - 120).toFixed(1));
       const bl = q(h, 'bandline'); set(bl, 'x1', hv.fc.toFixed(1)); set(bl, 'x2', hv.fc.toFixed(1));
       set(q(h, 'live'), 'd', hv.liveD);
@@ -695,7 +723,7 @@ class Component extends DCLogic {
     const pickStage = i => () => { this.pauseUntil = Date.now() + 9000; this.setState({ stage: i }); };
     return {
       themeKey, themeLabel,
-      heroRef: this.refFor('hero'), fieldsRef: this.refFor('fields'), nodesRef: this.refFor('nodes'), branchRef: this.refFor('branch'),
+      modifiersRef: this.refFor('modifiers'), heroVideo: this.heroVideoEl(), fieldsRef: this.refFor('fields'), nodesRef: this.refFor('nodes'), branchRef: this.refFor('branch'),
       blobsHero: this.blobs('hero', 'hero'), blobsFields: this.blobs('fields', 'a'), blobsInst: this.blobs('inst', 'b'), blobsBranch: this.blobs('branch', 'a'),
       blobsNodes: this.blobs('nodes', 'b'), blobsCta: this.blobs('cta', 'hero'), procedural: this.proceduralEl(),
       wide: !narrow, narrow, showMenu: narrow && s.menu, menuOpen: s.menu ? 'true' : 'false', menuLabel: s.menu ? 'Close' : 'Menu',
