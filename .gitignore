@@ -4,3 +4,7 @@ scenes/tools/bin/
 scenes/tools/tts/.venv/
 scenes/tools/tts/samples/
 website.zip
+
+# Landing video sources (local only)
+*.tscproj
+screenshots/landing_video.mp4
