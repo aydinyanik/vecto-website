@@ -26,7 +26,7 @@ Rules for the whole page:
 
 **Button:** Download the open beta · Windows · macOS · Linux · Free and open source
 
-**Demo:** keep the live modifier stack on the wordmark.
+**Background:** looping landing video (muted, no controls). The live modifier stack on the wordmark now has its own Modifiers section right below the hero.
 
 ---
 
