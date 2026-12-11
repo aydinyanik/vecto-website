@@ -9,6 +9,7 @@ Status: Vecto is in public beta. The current build is for 64-bit Windows 10 and 
 - [Home](https://aydinyanik.github.io/vecto-website/): Overview of Vecto's features, with live demos of modifiers, effects, Fields, generators, constraints, typography and animation
 - [About](https://aydinyanik.github.io/vecto-website/about.html): Why Vecto is being made: affordable creative software, fewer repetitive steps and an interface built around the work
 - [FAQ](https://aydinyanik.github.io/vecto-website/faq.html): Installation, pricing, workflows, import and export, troubleshooting and privacy
+- [Privacy policy](https://aydinyanik.github.io/vecto-website/privacy.html): Vecto collects no data; what stays on your computer and when the app goes online
 
 ## Tutorials
 
