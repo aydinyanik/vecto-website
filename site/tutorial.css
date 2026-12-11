@@ -526,6 +526,10 @@ kbd {
   .sim {
     aspect-ratio: 4 / 3;
   }
+
+  .ref-card td:first-child {
+    white-space: normal;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

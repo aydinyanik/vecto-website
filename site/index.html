@@ -76,14 +76,17 @@ input[type=range]{accent-color:#17131F}
 .hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(23,19,31,.94) 0%,rgba(23,19,31,.86) 32%,rgba(23,19,31,.62) 52%,rgba(23,19,31,0) 76%)}
 .hero-copy{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,3.5vw,48px)}
 @media(max-width:860px){.hero{align-items:flex-end;min-height:calc(100svh - 72px)}.hero-video{object-position:22% 50%}.hero-scrim{background:linear-gradient(0deg,rgba(23,19,31,.94) 0%,rgba(23,19,31,.84) 55%,rgba(23,19,31,.25) 100%)}}
+/* Phones: the header row must fit the screen, or the whole page scrolls sideways. */
+@media(max-width:440px){.hdr-row{gap:8px!important}.hdr-logo{gap:6px!important}.hdr-dl{padding:0 12px!important;font-size:15px!important}.hdr-menu{padding:0 10px!important}}
+@media(max-width:374px){.hdr-beta{display:none!important}}
 </style>
 </helmet>
 
 <header style="position:sticky;top:0;z-index:50;background:#FFFFFF">
-  <div style="max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.5vw,48px);height:72px;display:flex;align-items:center;gap:24px">
-    <a href="#top" aria-label="Vecto home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+  <div class="hdr-row" style="max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.5vw,48px);height:72px;display:flex;align-items:center;gap:24px">
+    <a class="hdr-logo" href="#top" aria-label="Vecto home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
       <svg viewBox="-2 -2 426 84" style="height:22px;width:auto;display:block" aria-hidden="true"><polygon points="8,8 72,8 40,72" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></polygon><g transform="translate(94 0)" fill="#17131F"><rect x="0" y="0" width="66" height="30" rx="15"></rect><rect x="0" y="50" width="66" height="30" rx="15"></rect></g><path transform="translate(174 0) rotate(-25 40 40)" d="M41.92 8.06A32 32 0 1 0 41.92 71.94A40 40 0 0 1 41.92 8.06Z" fill="#17131F" stroke="#17131F" stroke-width="16" stroke-linejoin="round"></path><path transform="translate(252 0)" d="M8 0H68A8 8 0 0 1 76 8V22A8 8 0 0 1 68 30H59A6 6 0 0 0 53 36V72A8 8 0 0 1 45 80H31A8 8 0 0 1 23 72V36A6 6 0 0 0 17 30H8A8 8 0 0 1 0 22V8A8 8 0 0 1 8 0Z" fill="#17131F"></path><circle cx="382" cy="40" r="40" fill="#17131F"></circle></svg>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#C4F000;color:#17131F;padding:3px 8px;border-radius:999px;border:2px solid #17131F;transform:rotate(-4deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)" style-hover="transform:rotate(6deg) scale(1.1)">Beta</span>
+      <span class="hdr-beta" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#C4F000;color:#17131F;padding:3px 8px;border-radius:999px;border:2px solid #17131F;transform:rotate(-4deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)" style-hover="transform:rotate(6deg) scale(1.1)">Beta</span>
     </a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
       <nav aria-label="Main" style="display:flex;gap:4px;margin-left:8px">
@@ -94,9 +97,9 @@ input[type=range]{accent-color:#17131F}
       </nav>
     </sc-if>
     <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-      <a href="https://github.com/aydinyanik/vecto/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;background:#FF4A1C;color:#17131F;border:2.5px solid #17131F;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-2px,-2px) rotate(-2deg)" style-active="transform:translate(2px,2px);box-shadow:0 0 0 #17131F">Download</a>
+      <a class="hdr-dl" href="https://github.com/aydinyanik/vecto/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;background:#FF4A1C;color:#17131F;border:2.5px solid #17131F;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" style-hover="transform:translate(-2px,-2px) rotate(-2deg)" style-active="transform:translate(2px,2px);box-shadow:0 0 0 #17131F">Download</a>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="mobile-menu" style="height:44px;padding:0 16px;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#17131F;cursor:pointer">{{ menuLabel }}</button>
+        <button class="hdr-menu" type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="mobile-menu" style="height:44px;padding:0 16px;background:#FFFFFF;border:2.5px solid #17131F;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#17131F;cursor:pointer">{{ menuLabel }}</button>
       </sc-if>
     </div>
   </div>
